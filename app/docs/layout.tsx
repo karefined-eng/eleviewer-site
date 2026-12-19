@@ -4,6 +4,8 @@ import React, { useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { DOCS_CATEGORIES } from "@/lib/docs-data";
+import { SiteHeader } from "@/components/site-header";
+import { SiteFooter } from "@/components/site-footer";
 import { BookOpen, Menu, X, ChevronRight, FileText } from "lucide-react";
 
 export default function DocsLayout({
@@ -15,7 +17,9 @@ export default function DocsLayout({
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
   return (
-    <div className="mx-auto flex max-w-6xl flex-col md:flex-row min-h-[calc(100vh-3.5rem)] px-5">
+    <div className="flex min-h-screen flex-col bg-background text-foreground">
+      <SiteHeader />
+      <div className="mx-auto flex w-full max-w-6xl flex-1 flex-col md:flex-row px-5">
       {/* Mobile Docs Header Bar */}
       <div className="flex items-center justify-between border-b border-border py-4 md:hidden">
         <Link
@@ -137,6 +141,8 @@ export default function DocsLayout({
 
       {/* Main Content Area */}
       <main id="main-content" className="flex-1 min-w-0 py-8 md:pl-10">{children}</main>
+      </div>
+      <SiteFooter />
     </div>
   );
 }
