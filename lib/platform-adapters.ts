@@ -234,7 +234,7 @@ export function toChocolatey() {
     </packageTypes>
   </metadata>
   <files>
-    <file src="tools\\EleViewer-${p.version}-portable.exe" target="tools" />
+    <file src="tools\\EleViewer_Setup_v${p.version}.exe" target="tools" />
   </files>
 </package>`
   }
@@ -252,8 +252,8 @@ export function toScoop() {
       license: "GPL-3.0-only",
       architecture: {
         "64bit": {
-          url: `${p.github}/releases/download/v${p.version}/EleViewer-${p.version}-portable.exe`,
-          hash: p.sha256
+          url: `${p.github}/releases/download/v${p.version}/EleViewer-Portable.zip`,
+          hash: "7C0A76510208D164A3D3563A4A11146CC3727D00E2131FD4C69BAEE324F1D789"
         }
       },
       bin: "EleViewer.exe",
@@ -266,7 +266,7 @@ export function toScoop() {
       autoupdate: {
         architecture: {
           "64bit": {
-            url: `${p.github}/releases/download/v${p.version}/EleViewer-${p.version}-portable.exe`
+            url: `${p.github}/releases/download/v${p.version}/EleViewer-Portable.zip`
           }
         }
       }
@@ -293,8 +293,8 @@ export function toWinget() {
       Installers: [
         {
           Architecture: "x64",
-          InstallerType: "portable",
-          InstallerUrl: `${p.github}/releases/download/v${p.version}/EleViewer-${p.version}-portable.exe`,
+          InstallerType: "inno",
+          InstallerUrl: `${p.github}/releases/download/v${p.version}/EleViewer_Setup_v${p.version}.exe`,
           InstallerSha256: p.sha256
         }
       ]

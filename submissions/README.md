@@ -4,9 +4,9 @@ Generated from single source of truth: `lib/submission-kit.ts`
 
 ## Product Summary
 - **Name**: EleViewer
-- **Version**: 1.3.6
+- **Version**: 1.3.7
 - **Size**: ~135 MB
-- **SHA256**: 0FA547D30B6A88C35D7F35A0EDF36145493734A17317D87DB5506ED20544C393
+- **SHA256**: B18C5BB148B454FF3B1C0B79F40F24695F9BBC8B47E32B1CC08BEB853086AD95
 - **License**: GPL-3.0
 - **Website**: https://eleviewer.vercel.app
 - **Download**: https://eleviewer.vercel.app/download
@@ -74,4 +74,4 @@ Heavy, cloud-connected, telemetry. EleViewer is ~135MB portable, offline, zero-t
 - Split-screen web browser panel (Ctrl+T): https://eleviewer.vercel.app/screenshot-split.png
 
 ---
-*Generated: 2026-10-12T23:55:25.447Z*
+*Generated: 2026-12-19T15:02:34.476Z*

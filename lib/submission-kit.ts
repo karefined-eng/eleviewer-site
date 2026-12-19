@@ -1,3 +1,9 @@
+import {
+  LATEST_RELEASE_SHA256,
+  LATEST_RELEASE_SIZE,
+  LATEST_RELEASE_VERSION,
+} from "./links"
+
 export const submissionKit = {
   product: {
     name: "EleViewer",
@@ -5,7 +11,7 @@ export const submissionKit = {
     description: {
       short: "EleViewer is a ~135MB portable Windows app that opens DOCX, XLSX, PPTX, PDF, Markdown, CSV, HTML, and TXT files without Microsoft Office. Includes built-in PDF text-to-speech, vault sidebar, session restore, and zero telemetry.",
       medium: "EleViewer is a free, open-source portable Windows study workspace. It opens DOCX, XLSX, PPTX, PDF, Markdown, CSV, HTML, and TXT files in one ~135MB executable — no Microsoft Office, no installer, no admin rights, no account. Built-in PDF text-to-speech uses native Windows voices (SAPI) for hands-free reading. Features include a vault sidebar for course folders, session restore, split-screen web browser, quick switcher (Ctrl+Q), and persistent bookmarks. Zero telemetry, fully offline, GPLv3 licensed. Ideal for students, researchers, and anyone on locked-down or shared computers.",
-      long: "EleViewer solves a specific problem: students and researchers juggle several heavy apps just to read a PDF, write notes, and view a Word document or spreadsheet. It brings those workflows into one ~135MB portable Windows executable with built-in text-to-speech for PDFs.\n\nFile Support: Opens & edits DOCX, XLSX, PPTX, PDF, Markdown, CSV, HTML, and TXT — all in one workspace.\n\nReading & Study Tools:\n- PDF text-to-speech — reads lectures/PDFs aloud for hands-free studying using native Windows SAPI voices (works offline)\n- Persistent bookmarks — never lose your place, even in 400-page textbooks\n- Split-screen web browser — press Ctrl+T to research side-by-side with your documents\n\nOrganization:\n- Vault sidebar — one-click access to course folders\n- Quick switcher — fuzzy file search like VSCode (Ctrl+Q)\n- Session restore — reopens all tabs right where you left off\n\nSpecs:\n- ~135 MB, single portable .exe — no traditional installation needed\n- No account, no telemetry — files stay local\n- Windows 10 & 11 (64-bit)\n- GPLv3 open source\n- SHA256: 0FA547D30B6A88C35D7F35A0EDF36145493734A17317D87DB5506ED20544C393"
+      long: `EleViewer solves a specific problem: students and researchers juggle several heavy apps just to read a PDF, write notes, and view a Word document or spreadsheet. It brings those workflows into one ${LATEST_RELEASE_SIZE} Windows study workspace with built-in text-to-speech for PDFs.\n\nFile Support: Opens & edits DOCX, XLSX, PPTX, PDF, Markdown, CSV, HTML, and TXT — all in one workspace.\n\nReading & Study Tools:\n- PDF text-to-speech — reads lectures/PDFs aloud for hands-free studying using native Windows SAPI voices (works offline)\n- Persistent bookmarks — never lose your place, even in 400-page textbooks\n- Split-screen web browser — press Ctrl+T to research side-by-side with your documents\n\nOrganization:\n- Vault sidebar — one-click access to course folders\n- Quick switcher — fuzzy file search like VSCode (Ctrl+Q)\n- Session restore — reopens all tabs right where you left off\n\nSpecs:\n- ${LATEST_RELEASE_SIZE} per-user Windows installer (no admin rights needed); portable ZIP also available\n- No account, no telemetry — files stay local\n- Windows 10 & 11 (64-bit)\n- GPLv3 open source\n- SHA256: ${LATEST_RELEASE_SHA256}`
     },
     website: "https://eleviewer.vercel.app",
     download: "https://eleviewer.vercel.app/download",
@@ -13,9 +19,9 @@ export const submissionKit = {
     releases: "https://github.com/karefined-eng/eleviewer/releases",
     pricing: "Free (GPLv3)",
     platforms: ["Windows 10", "Windows 11"],
-    size: "~135 MB",
-    sha256: "0FA547D30B6A88C35D7F35A0EDF36145493734A17317D87DB5506ED20544C393",
-    version: "1.3.7",
+    size: LATEST_RELEASE_SIZE,
+    sha256: LATEST_RELEASE_SHA256,
+    version: LATEST_RELEASE_VERSION,
     category: "Document Viewer / Education / Productivity",
     tags: ["portable", "offline", "text-to-speech", "student", "no-telemetry", "open-source", "no-admin", "windows", "pdf-reader", "docx-viewer"],
     license: "GPL-3.0",
