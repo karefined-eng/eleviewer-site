@@ -4,6 +4,7 @@ import { SiteHeader } from "@/components/site-header"
 import { SiteFooter } from "@/components/site-footer"
 import { WindowsIcon } from "@/components/windows-icon"
 import { TrackedDownloadLink } from "@/components/tracked-download-link"
+import { WingetCopy } from "@/components/winget-copy"
 import { DOWNLOAD_URL, GITHUB_URL, LATEST_RELEASE_VERSION, LATEST_RELEASE_SHA256, PORTABLE_DOWNLOAD_URL } from "@/lib/links"
 
 export const metadata: Metadata = {
@@ -55,6 +56,8 @@ export default function DownloadPage() {
               >
                 Prefer no install? Download the portable ZIP
               </TrackedDownloadLink>
+
+              <WingetCopy />
 
               <div className="rounded-lg border border-border bg-panel p-4 max-w-md w-full text-left">
                 <p className="text-xs text-muted-foreground font-mono mb-1">
