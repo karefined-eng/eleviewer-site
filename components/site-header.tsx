@@ -13,6 +13,7 @@ import { track } from "@vercel/analytics/react"
 
 export function SiteHeader() {
   const [isMenuOpen, setIsMenuOpen] = useState(false)
+  const [showDownloadButton, setShowDownloadButton] = useState(false)
   const pathname = usePathname()
 
   useEffect(() => {
@@ -22,6 +23,25 @@ export function SiteHeader() {
       document.body.classList.remove("no-scroll")
     }
   }, [isMenuOpen])
+
+  useEffect(() => {
+    const heroCta =
+      document.getElementById("hero-cta") ??
+      document.querySelector<HTMLElement>(
+        '#main-content > section:first-child a[href="/download"]',
+      )
+    if (!heroCta) {
+      setShowDownloadButton(true)
+      return
+    }
+
+    const observer = new IntersectionObserver(
+      ([entry]) => setShowDownloadButton(!entry.isIntersecting),
+      { threshold: 0 },
+    )
+    observer.observe(heroCta)
+    return () => observer.disconnect()
+  }, [pathname])
 
   const getLinkClass = (path: string) => {
     const isActive = pathname === path || (path === "/docs" && pathname?.startsWith("/docs"))
@@ -93,18 +113,18 @@ export function SiteHeader() {
             <ExternalLink className="ml-1 h-3 w-3" />
             <span className="sr-only">EleViewer on GitHub</span>
           </a>
-          <Link
-            href="/download"
+          <a
+            href={DOWNLOAD_URL}
             onClick={() => track("download_clicked", { location: "nav" })}
-            className={`flex h-8 items-center gap-1.5 rounded-md px-3 text-[13px] font-medium transition-opacity hover:opacity-90 ${
-              pathname === "/download"
-                ? "bg-accent text-accent-foreground font-semibold"
-                : "bg-primary text-primary-foreground"
+            className={`flex h-8 items-center gap-1.5 rounded-md px-3 text-[13px] font-medium transition-colors focus-visible:outline-2 focus-visible:outline-accent focus-visible:outline-offset-[3px] ${
+              showDownloadButton
+                ? "bg-primary text-primary-foreground hover:opacity-90"
+                : "text-muted-foreground hover:bg-panel hover:text-foreground"
             }`}
           >
             <Download className="h-3.5 w-3.5" />
             Download
-          </Link>
+          </a>
           <button
             type="button"
             className="flex h-8 w-8 items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-panel hover:text-foreground md:hidden"

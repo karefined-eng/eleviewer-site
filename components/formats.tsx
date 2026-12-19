@@ -11,20 +11,20 @@ const formats = [
 
 export function Formats() {
   return (
-    <section className="mx-auto max-w-5xl px-5 py-16 sm:py-24">
-      <div className="grid grid-cols-2 gap-px overflow-hidden rounded-xl border border-border bg-border sm:grid-cols-4">
+    <section aria-label="Supported file formats" className="mx-auto max-w-5xl px-5 py-8 sm:py-10">
+      <ul className="flex flex-wrap justify-center gap-2">
         {formats.map((f) => (
-          <div
+          <li
             key={f.ext}
-            className="flex flex-col items-center gap-1.5 bg-panel px-4 py-6 text-center"
+            className="inline-flex items-center gap-2 rounded-full border border-border bg-panel px-3 py-2"
           >
-            <span className="font-mono text-lg font-semibold text-accent">
+            <span className="font-mono text-xs font-semibold text-foreground">
               {f.ext}
             </span>
             <span className="text-xs text-muted-foreground">{f.label}</span>
-          </div>
+          </li>
         ))}
-      </div>
+      </ul>
     </section>
   )
 }

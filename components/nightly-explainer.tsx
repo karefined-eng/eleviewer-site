@@ -2,15 +2,15 @@ import { MessageSquare, Vote, Zap, ArrowRight } from "lucide-react";
 
 export function NightlyExplainer() {
   return (
-    <section className="py-20 relative overflow-hidden bg-background border-t border-border/40">
+    <section className="relative overflow-hidden border-t border-border/40 bg-background py-14 sm:py-16">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="rounded-2xl border border-border bg-panel/30 p-8 md:p-12 shadow-sm relative">
+        <div className="relative rounded-2xl border border-border/70 bg-panel/20 p-6 shadow-sm sm:p-8 md:p-10">
           <div className="max-w-3xl">
             <span className="inline-flex items-center gap-2 rounded-full border border-border bg-panel px-3 py-1 font-mono text-xs font-medium text-muted-foreground uppercase tracking-wider mb-4">
               Optional next step
             </span>
             <h2 className="text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
-              Help shape what Eleviewer becomes next
+              Help shape what EleViewer becomes next
             </h2>
             <p className="mt-4 text-base text-muted-foreground leading-relaxed sm:text-lg">
               Once you have tried the core workflow, Nightly Insiders is an optional community for students, power users, and developers who want to test new builds, report issues, and suggest features. You can use EleViewer without joining, and the public release remains the simplest place to start.

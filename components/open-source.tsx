@@ -9,8 +9,8 @@ const principles = [
   },
   {
     icon: HardDrive,
-    title: "Single-file, portable",
-    body: "One .exe. Runs from a USB stick or on lab machines where you can’t install software or get admin rights.",
+    title: "Per-user Windows installer",
+    body: "Install EleViewer for your Windows user without administrator rights. A separate portable ZIP is available on the download page.",
   },
   {
     icon: ShieldOff,

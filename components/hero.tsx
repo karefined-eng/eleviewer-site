@@ -1,88 +1,83 @@
 "use client"
 
+import { useEffect, useState } from "react"
 import { track } from "@vercel/analytics/react"
-import { WindowsIcon } from "./windows-icon"
-import { InteractiveDemo } from "~features/demo-browser/components/interactive-demo"
-import { MobileReminder } from "./mobile-reminder"
-import { GITHUB_URL, LATEST_RELEASE_VERSION, LATEST_RELEASE_SHA256 } from "@/lib/links"
-import { MorphingLogo } from "./morphing-logo"
+import { AppMockup } from "./app-mockup"
+import { CopySha256Button } from "./download-handoff"
+import { DownloadActions } from "./download-actions"
+import {
+  GITHUB_URL,
+  LATEST_RELEASE_SIZE,
+  LATEST_RELEASE_VERSION,
+} from "@/lib/links"
 
 export function Hero() {
+  const [isWindows, setIsWindows] = useState(true)
+  const [platformKnown, setPlatformKnown] = useState(false)
+
+  useEffect(() => {
+    const navigatorWithPlatform = navigator as Navigator & {
+      userAgentData?: { platform?: string }
+    }
+    const platform =
+      navigatorWithPlatform.userAgentData?.platform || navigator.userAgent
+    setIsWindows(/windows/i.test(platform))
+    setPlatformKnown(true)
+  }, [])
+
   return (
-    <section className="mx-auto max-w-5xl px-5 pt-16 sm:pt-24">
-      <div className="mx-auto max-w-2xl text-center">
-        <p className="mb-5 inline-flex items-center gap-2 rounded-full border border-border bg-panel px-3 py-1 font-mono text-xs font-medium text-muted-foreground uppercase tracking-wider">
+    <section className="mx-auto max-w-5xl overflow-x-hidden px-5 pb-10 pt-6 sm:pt-7">
+      <div className="mx-auto max-w-4xl text-center">
+        <p className="mb-3 inline-flex items-center gap-2 rounded-full border border-border bg-panel px-3 py-1 font-mono text-xs font-medium text-muted-foreground uppercase tracking-wider">
           <span className="h-1.5 w-1.5 rounded-full bg-accent" />
           Free &amp; open source · Windows 10/11
         </p>
-        <h1 className="text-balance text-4xl font-semibold tracking-tight text-foreground sm:text-5xl">
-          Open your course files. Listen to your readings. Keep studying locally.
+        <h1 className="mx-auto max-w-4xl text-balance text-3xl font-semibold leading-[1.08] tracking-tight text-foreground sm:text-5xl">
+          <span className="block">Open your course files.</span>
+          <span className="block">Listen to your readings.</span>
+          <span className="block">Keep studying locally.</span>
         </h1>
-        <h2 className="mx-auto mt-5 max-w-xl text-pretty text-lg font-medium text-foreground">
-          A lightweight Windows study workspace for the files your professors assign.
-        </h2>
-        <p className="mx-auto mt-4 max-w-xl text-pretty text-[15px] leading-relaxed text-muted-foreground">
-          Open PDFs, Word files, slides, spreadsheets, Markdown, and notes without Microsoft Office. Listen to supported readings aloud, keep a course folder in one local vault, and return to the same session tomorrow. No account. No cloud upload. Completely free.
+        <p className="mx-auto mt-3 max-w-3xl text-pretty text-[15px] leading-relaxed text-muted-foreground sm:text-base">
+          Open PDFs, Word, slides, spreadsheets, and Markdown offline—no Microsoft Office required. Listen aloud and resume your session anytime.
         </p>
-
-        <div className="mt-4 flex flex-wrap items-center justify-center gap-x-4 gap-y-2 font-mono text-xs text-muted-foreground">
-          <code className="bg-muted px-1.5 py-0.5 rounded border border-border">v{LATEST_RELEASE_VERSION}</code>
-          <code className="bg-muted px-1.5 py-0.5 rounded border border-border">~135 MB</code>
-          <code className="bg-muted px-1.5 py-0.5 rounded border border-border">SHA256: {LATEST_RELEASE_SHA256.slice(0, 16)}…</code>
+        <div
+          id="hero-cta"
+          className="mt-5 w-full sm:w-auto"
+        >
+          <DownloadActions location="hero" className="mt-0 w-full sm:w-auto" />
         </div>
 
-        <MobileReminder />
-
-        <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
+        <div className="mx-auto mt-1 flex max-w-full flex-wrap items-center justify-center gap-x-1.5 gap-y-0 text-xs leading-5 text-muted-foreground">
+          <span className="whitespace-nowrap">No account</span>
+          <span aria-hidden="true">·</span>
+          <span className="whitespace-nowrap">No admin rights</span>
+          <span aria-hidden="true">·</span>
+          <span className="whitespace-nowrap font-mono">
+            v{LATEST_RELEASE_VERSION} ({LATEST_RELEASE_SIZE})
+          </span>
+          <span aria-hidden="true">·</span>
           <a
-            href="/download"
-            onClick={() => track("download_clicked", { location: "hero" })}
-            className="flex h-11 items-center justify-center gap-2 rounded-lg bg-primary px-6 text-sm font-medium text-primary-foreground transition-opacity hover:opacity-90"
-          >
-            <WindowsIcon className="h-4 w-4" />
-            Download free for Windows
-          </a>
-          <a
-            href="/demo"
-            onClick={() => track("demo_clicked", { location: "hero" })}
-            className="flex h-11 items-center justify-center gap-2 rounded-lg border border-border bg-transparent px-6 text-sm font-medium text-foreground transition-colors hover:bg-panel"
-          >
-            Preview the app
-          </a>
-        </div>
-
-        <p className="mt-4 text-xs text-muted-foreground">
-          No account or subscription. Your files stay on your PC.{" "}
-          <a
-            href={GITHUB_URL}
+            href={`${GITHUB_URL}/blob/main/LICENSE`}
             target="_blank"
             rel="noopener noreferrer"
             onClick={() => track("github_clicked", { location: "hero" })}
-            className="text-foreground underline underline-offset-4 hover:text-accent"
+            className="inline-flex min-h-11 items-center rounded px-1 text-foreground underline underline-offset-4 transition-colors hover:text-accent focus-visible:outline-2 focus-visible:outline-accent focus-visible:outline-offset-[3px]"
           >
-            View the source
+            GPLv3 Source
           </a>
-        </p>
-
-        <div className="mt-5 flex flex-wrap items-center justify-center gap-x-4 gap-y-2 text-xs text-muted-foreground">
-          <span><strong className="text-foreground">1.</strong> Download</span>
-          <span aria-hidden="true">→</span>
-          <span><strong className="text-foreground">2.</strong> Open a file</span>
-          <span aria-hidden="true">→</span>
-          <span><strong className="text-foreground">3.</strong> Press F9 to listen</span>
+          <span aria-hidden="true">·</span>
+          <CopySha256Button />
         </div>
 
-        <p className="mt-3 font-mono text-xs text-muted-foreground">
-          GPLv3 licensed · per-user installer · no account · no telemetry
-        </p>
+        {platformKnown && !isWindows && (
+          <p className="mt-1 text-sm text-muted-foreground">
+            Desktop app for Windows 10/11 — explore the interactive demo on this device.
+          </p>
+        )}
       </div>
 
-      <div className="mt-12 flex justify-center">
-        <MorphingLogo size={160} />
-      </div>
-
-      <div className="mt-14 sm:mt-20">
-        <InteractiveDemo />
+      <div className="mx-auto mt-5 max-w-4xl sm:mt-6">
+        <AppMockup />
       </div>
 
     </section>

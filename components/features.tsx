@@ -1,78 +1,79 @@
-"use client"
-
-import { useRef } from "react"
 import Link from "next/link"
 import {
   Volume2,
   FolderTree,
   Zap,
-  History,
   Bookmark,
   Globe,
-  Search,
-  Save,
   ArrowRight,
   PenTool,
-  Lightbulb,
 } from "lucide-react"
 
 const features = [
   {
     icon: Globe,
     title: "Split-Screen Web Browser",
-    body: "Press Ctrl+T to open a split-screen web browser with built-in downloads and smooth page zoom. Startup and file-lock failures are handled without crashing the app.",
-    docSlug: "html-and-web",
+    body: "Open lecture links, Wikipedia, or a school portal beside your PDF without losing your place.",
+    docLinks: [
+      {
+        href: "/docs/html-and-web#obsidian-web-panel",
+        label: "Learn about Split-Screen Web Browser",
+      },
+    ],
   },
   {
     icon: Volume2,
     title: "Read Aloud",
-    body: "Press F9 to read PDFs aloud with native Windows voices. If the local speech engine cannot initialize or restart, EleViewer falls back to Windows Speech.",
-    docSlug: "pdf-and-tts",
+    body: "Read PDFs and selected passages aloud with built-in Windows voices, even when you are offline.",
+    docLinks: [
+      { href: "/docs/pdf-and-tts#universal-tts", label: "Learn about Read Aloud" },
+    ],
   },
   {
     icon: FolderTree,
     title: "Keep a course folder close",
     body: "Point EleViewer at a course folder and keep its supported files one click away in the sidebar. Toggle it with Alt+V whenever you need it.",
-    docSlug: "vault-explorer",
+    docLinks: [
+      {
+        href: "/docs/vault-explorer#vault-configuration",
+        label: "Learn about course folders",
+      },
+    ],
   },
   {
     icon: Zap,
     title: "Find the next file fast",
     body: "Press Ctrl+Q to search recent and pinned files without digging through folders. Type a few letters, press Enter, and keep working.",
-    docSlug: "master-index",
-  },
-  {
-    icon: History,
-    title: "Pick up where you stopped",
-    body: "Close EleViewer in the middle of a study session and reopen it later with your tabs restored, including the active tab when the files are still available.",
-    docSlug: "overview",
+    docLinks: [
+      {
+        href: "/docs/vault-explorer#fts5-indexing",
+        label: "Learn about file search",
+      },
+    ],
   },
   {
     icon: Bookmark,
-    title: "Save your place",
-    body: "Bookmark pages and files in a dedicated panel so you can return to the important part of a long reading tomorrow.",
-    docSlug: "pdf-and-tts",
+    title: "Bookmarks & session restore",
+    body: "Bookmark a page or file with Ctrl+D, then return later to your saved place and restored tabs.",
+    docLinks: [
+      { href: "/docs/pdf-and-tts#persistent-bookmarks", label: "Learn about bookmarks" },
+      { href: "/docs/vault-explorer#session-restore", label: "Learn about session restore" },
+    ],
   },
   {
     icon: PenTool,
     title: "Global Quick Note",
     body: "Press Alt+E to instantly open a quick scratchpad from anywhere in Windows to jot down an idea without losing your focus.",
-    docSlug: "overview",
+    docLinks: [
+      {
+        href: "/docs/master-index#system-shortcuts",
+        label: "Learn about Global Quick Note",
+      },
+    ],
   },
 ]
 
 export function Features() {
-  const containerRef = useRef<HTMLDivElement>(null)
-
-  const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
-    if (!containerRef.current) return
-    const rect = containerRef.current.getBoundingClientRect()
-    const x = e.clientX - rect.left
-    const y = e.clientY - rect.top
-    containerRef.current.style.setProperty("--mouse-x", `${x}px`)
-    containerRef.current.style.setProperty("--mouse-y", `${y}px`)
-  }
-
   return (
     <section id="features" className="mx-auto max-w-5xl scroll-mt-20 px-5 pb-16 sm:pb-24">
       <div className="mb-12 max-w-xl">
@@ -83,23 +84,16 @@ export function Features() {
           Everything you need to start studying in one window
         </h2>
         <p className="mt-4 text-pretty text-[15px] leading-relaxed text-muted-foreground">
-          Open a reading, listen when your eyes need a break, save your place, and return to the same work later — without switching between several heavy apps.
+          Start with one course file, then use the tools below when you need them.
         </p>
       </div>
-      <div 
-        ref={containerRef}
-        onMouseMove={handleMouseMove}
-        className="group relative grid gap-px overflow-hidden rounded-xl border border-border bg-border sm:grid-cols-2 lg:grid-cols-3"
-      >
+      <div className="grid gap-px overflow-hidden rounded-xl border border-border bg-border sm:grid-cols-2 lg:grid-cols-3">
         {features.map((f) => (
-          <div key={f.title} className="relative flex flex-col justify-between gap-4 bg-panel p-6 z-10 hover:bg-panel/80 transition-colors overflow-hidden">
-            <div 
-              className="pointer-events-none absolute -inset-px opacity-0 transition duration-300 group-hover:opacity-100 z-0"
-              style={{
-                background: `radial-gradient(400px circle at var(--mouse-x) var(--mouse-y), rgba(108,182,255,0.15), transparent 40%)`
-              }}
-            />
-            <div className="flex flex-col gap-3 relative z-10">
+          <div
+            key={f.title}
+            className="relative z-10 flex flex-col justify-between gap-4 overflow-hidden bg-panel p-6 transition-colors hover:bg-panel/80"
+          >
+            <div className="flex flex-col gap-3">
               <f.icon className="h-5 w-5 text-accent" aria-hidden="true" />
               <h3 className="text-[15px] font-semibold text-foreground">
                 {f.title}
@@ -108,12 +102,17 @@ export function Features() {
                 {f.body}
               </p>
             </div>
-            <Link
-              href={`/docs/${f.docSlug}`}
-              className="mt-2 flex items-center gap-1 font-mono text-[11px] text-muted-foreground hover:text-accent transition-colors relative z-10"
-            >
-              {`Learn about ${f.title}`} <ArrowRight className="h-3 w-3" />
-            </Link>
+            <div className="mt-2 flex flex-wrap gap-x-4 gap-y-2">
+              {f.docLinks.map((docLink) => (
+                <Link
+                  key={docLink.href}
+                  href={docLink.href}
+                  className="flex items-center gap-1 font-mono text-[11px] text-muted-foreground transition-colors hover:text-accent"
+                >
+                  {docLink.label} <ArrowRight className="h-3 w-3" />
+                </Link>
+              ))}
+            </div>
           </div>
         ))}
       </div>

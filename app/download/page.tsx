@@ -5,7 +5,14 @@ import { SiteFooter } from "@/components/site-footer"
 import { WindowsIcon } from "@/components/windows-icon"
 import { TrackedDownloadLink } from "@/components/tracked-download-link"
 import { WingetCopy } from "@/components/winget-copy"
-import { DOWNLOAD_URL, GITHUB_URL, LATEST_RELEASE_VERSION, LATEST_RELEASE_SHA256, PORTABLE_DOWNLOAD_URL } from "@/lib/links"
+import {
+  DOWNLOAD_URL,
+  GITHUB_URL,
+  LATEST_RELEASE_SHA256,
+  LATEST_RELEASE_SIZE,
+  LATEST_RELEASE_VERSION,
+  PORTABLE_DOWNLOAD_URL,
+} from "@/lib/links"
 
 export const metadata: Metadata = {
   title: "Download EleViewer for Windows | Free Viewer",
@@ -21,8 +28,6 @@ export const metadata: Metadata = {
 }
 
 export default function DownloadPage() {
-  const sha256Hash = process.env.NEXT_PUBLIC_SHA256 ?? LATEST_RELEASE_SHA256
-
   return (
     <div className="flex min-h-screen flex-col bg-background text-foreground">
       <SiteHeader />
@@ -37,7 +42,7 @@ export default function DownloadPage() {
               Download EleViewer for Windows
             </h1>
             <p className="mt-3 text-pretty text-[15px] text-muted-foreground">
-              Download the current Windows installer, open it, and start with a course file. No account is needed, and the download is about 132 MB.
+              Download the per-user Windows installer, open it, and start with a course file. No admin rights are needed, and the download is about {LATEST_RELEASE_SIZE}.
             </p>
 
             <div className="mt-8 flex flex-col items-center justify-center gap-4">
@@ -47,7 +52,7 @@ export default function DownloadPage() {
                 className="flex h-11 items-center justify-center gap-2 rounded-lg bg-primary px-6 text-sm font-medium text-primary-foreground transition-opacity hover:opacity-90 shadow-sm"
               >
                 <WindowsIcon className="h-4 w-4" />
-                Download the installer (v{LATEST_RELEASE_VERSION})
+                Download EleViewer for Windows (Free)
               </TrackedDownloadLink>
               <TrackedDownloadLink
                 href={PORTABLE_DOWNLOAD_URL}
@@ -64,7 +69,7 @@ export default function DownloadPage() {
                   SHA-256 Checksum:
                 </p>
                 <code className="block text-[11px] font-mono text-foreground break-all select-all bg-muted p-2 rounded border border-border">
-                  {sha256Hash}
+                  {LATEST_RELEASE_SHA256}
                 </code>
               </div>
             </div>

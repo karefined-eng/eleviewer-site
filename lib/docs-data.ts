@@ -157,6 +157,13 @@ export const DOCS_TOPICS: DocTopic[] = [
         }
       },
       {
+        id: "session-restore",
+        title: "Return to your session",
+        paragraphs: [
+          "EleViewer can restore your open tabs when you return. It reopens the active tab when the files are still available, so you can keep your place between study sessions."
+        ]
+      },
+      {
         id: "fts5-indexing",
         title: "Find any file, no cap",
         paragraphs: [

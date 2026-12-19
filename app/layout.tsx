@@ -12,9 +12,9 @@ const geistMono = Geist_Mono({
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://eleviewer.vercel.app"),
-  title: "EleViewer — Portable Windows Study Workspace",
+  title: "EleViewer — Offline Windows Study Workspace",
   description:
-    "Free portable Windows app for students: open PDF, DOCX, XLSX, PPTX, Markdown, CSV, HTML, and TXT without Microsoft Office.",
+    "Free Windows study app for students: open PDF, DOCX, XLSX, PPTX, Markdown, CSV, HTML, and TXT without Microsoft Office. The per-user installer needs no admin rights.",
   applicationName: "EleViewer",
   authors: [{ name: "karefined-eng", url: "https://github.com/karefined-eng" }],
   creator: "karefined-eng",
@@ -84,9 +84,9 @@ export const metadata: Metadata = {
     "FreeFileViewer alternative",
   ],
   openGraph: {
-    title: "EleViewer — Portable Offline Study Workspace for Windows",
+    title: "EleViewer — Offline Study Workspace for Windows",
     description:
-      "Open DOCX, XLSX, PDF, Markdown, CSV, HTML, and TXT in one portable Windows app with PDF text-to-speech for Windows, web browser, file vault, and session restore.",
+      "Open DOCX, XLSX, PDF, Markdown, CSV, HTML, and TXT in one Windows app with PDF text-to-speech, web browser, file vault, and session restore. The per-user installer needs no admin rights.",
     url: "https://eleviewer.vercel.app",
     siteName: "EleViewer",
     locale: "en_US",
@@ -102,9 +102,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "EleViewer — Portable Offline Study Workspace for Windows",
+    title: "EleViewer — Offline Study Workspace for Windows",
     description:
-      "Open DOCX, XLSX, PDF, Markdown, CSV, HTML, and TXT in one portable Windows app with PDF text-to-speech for Windows, web browser, file vault, and session restore.",
+      "Open DOCX, XLSX, PDF, Markdown, CSV, HTML, and TXT in one Windows app with PDF text-to-speech, web browser, file vault, and session restore. The per-user installer needs no admin rights.",
     images: ["/opengraph-image"],
   },
 }
@@ -121,6 +121,7 @@ import { StructuredData } from "@/components/structured-data"
 import { ThemeProvider } from "@/components/theme-provider"
 import { ScrollToTop } from "@/components/scroll-to-top"
 import { TumblingBackground } from "@/components/tumbling-background"
+import { DownloadHandoffProvider } from "@/components/download-handoff"
 
 export default function RootLayout({
   children,
@@ -148,8 +149,10 @@ export default function RootLayout({
             Skip to main content
           </a>
           <TumblingBackground />
-          {children}
-          <ScrollToTop />
+          <DownloadHandoffProvider>
+            {children}
+            <ScrollToTop />
+          </DownloadHandoffProvider>
           <StructuredData />
           <Analytics />
           <SpeedInsights />

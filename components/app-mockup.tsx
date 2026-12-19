@@ -15,16 +15,16 @@ import {
 
 const tabs = [
   { id: "md", name: "biology-notes.md", icon: FileText, type: "md" },
-  { id: "pdf", name: "lecture-04.pdf", icon: File, type: "pdf" },
-  { id: "xlsx", name: "lab-data.xlsx", icon: FileSpreadsheet, type: "xlsx" },
-  { id: "docx", name: "essay-draft.docx", icon: FileText, type: "docx" },
+  { id: "pdf", name: "Textbook_Ch4.pdf", icon: File, type: "pdf" },
+  { id: "xlsx", name: "lab_data.xlsx", icon: FileSpreadsheet, type: "xlsx" },
+  { id: "docx", name: "Syllabus.docx", icon: FileText, type: "docx" },
 ]
 
 const vaultItems = [
   { id: "md", name: "biology-notes.md", icon: FileText, depth: 1 },
-  { id: "pdf", name: "lecture-04.pdf", icon: File, depth: 1 },
-  { id: "xlsx", name: "lab-data.xlsx", icon: FileSpreadsheet, depth: 1 },
-  { id: "docx", name: "essay-draft.docx", icon: FileText, depth: 1 },
+  { id: "pdf", name: "Textbook_Ch4.pdf", icon: File, depth: 1 },
+  { id: "xlsx", name: "lab_data.xlsx", icon: FileSpreadsheet, depth: 1 },
+  { id: "docx", name: "Syllabus.docx", icon: FileText, depth: 1 },
 ]
 
 export function AppMockup() {

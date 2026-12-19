@@ -2,6 +2,7 @@
 
 import * as Accordion from '@radix-ui/react-accordion'
 import { ChevronDown } from "lucide-react"
+import { useState } from "react"
 
 const faqs = [
   {
@@ -10,69 +11,59 @@ const faqs = [
       "Open EleViewer, press Ctrl+O, and choose a course file. Open a PDF and press F9 to show Read Aloud, or press Alt+V to set up a local course folder. You can start without an account or an internet connection.",
   },
   {
-    question: "How do I open a DOCX file without Microsoft Word?",
-    answer:
-      "Download EleViewer, open the installer, then drag the Word document onto the app or press Ctrl+O to open it. You do not need Microsoft Office, an account, or administrator permissions.",
-  },
-  {
-    question: "How do I open an XLSX spreadsheet without Excel?",
-    answer:
-      "EleViewer opens Excel spreadsheets (.xlsx) for free. It renders your data in a clean table view with column headers and formatting preserved. No Microsoft Office, no LibreOffice — just download the .exe and open your files.",
-  },
-  {
-    question: "Is there a free PowerPoint viewer for Windows?",
-    answer:
-      "Yes. Microsoft discontinued its official PowerPoint Viewer, but EleViewer opens .pptx presentations for free on Windows 10 and 11. Slides display with text, images, and formatting in a clean slide-by-slide view with text-to-speech support.",
-  },
-  {
-    question: "Is there a free PDF reader with text to speech for Windows?",
-    answer:
-      "Yes. Open a PDF, select a passage if you want to hear only that section, and press F9 to show the Read Aloud controls. EleViewer uses Windows voices, so supported voices can work offline.",
-  },
-  {
-    question: "What is the best free alternative to Microsoft Word Viewer?",
-    answer:
-      "EleViewer replaces the discontinued Microsoft Word Viewer, Excel Viewer, and PowerPoint Viewer in one local app. It opens DOCX, XLSX, PPTX, PDF, Markdown, CSV, HTML, and TXT without an Office subscription.",
-  },
-  {
-    question: "Can I browse the web inside EleViewer?",
-    answer:
-      "Yes. Press Ctrl+T to open the built-in web browser panel and browse side-by-side with your documents. Tabs and URLs persist between sessions.",
-  },
-  {
-    question: "Is EleViewer truly free and open source?",
-    answer:
-      "Yes. EleViewer is free of charge, GPLv3 licensed, requires no account or subscription, and can be installed per Windows user without administrator permissions. A portable ZIP is also available.",
-  },
-  {
     question: "What file types can EleViewer open?",
     answer:
-      "EleViewer opens DOCX, XLSX, PPTX, PDF, Markdown, CSV, HTML, and TXT files.",
+      "EleViewer opens DOCX, XLSX, PPTX, PDF, Markdown, CSV, HTML, and TXT files on Windows. You do not need Microsoft Office to view supported Word, Excel, or PowerPoint files.",
   },
   {
-    question: "Does EleViewer support PDF text-to-speech?",
+    question: "Can I use EleViewer offline, and are my files private?",
     answer:
-      "Yes, on Windows 10 and 11 only. The built-in PDF reader uses the Windows speech engine to read documents aloud so you can study hands-free. macOS and Linux support is planned for a future release.",
+      "Yes. EleViewer opens local files on your Windows computer without an internet connection, account, or cloud upload.",
   },
   {
-    question: "Can I use EleViewer offline?",
+    question: "Is EleViewer safe to download? Will it trigger antivirus warnings?",
     answer:
-      "Yes. EleViewer runs fully locally on Windows 10 and 11 without an internet connection.",
-  },
-  {
-    question: "Is there a free portable PDF reader for Windows with no install?",
-    answer:
-      "Yes — download EleViewer's portable ZIP to open PDFs, DOCX, XLSX, PPTX, Markdown, and more without a traditional installation. The regular download is a per-user installer for Windows 10 and 11.",
+      "EleViewer is open source, so you can review its code on GitHub. Windows may show a SmartScreen warning because the app is not code-signed. Check the source and release details before you choose More info, then Run anyway.",
   },
   {
     question: "Can EleViewer run on a school or university computer without admin rights?",
     answer:
-      "Yes. The Windows installer uses per-user installation and does not require administrator privileges. If the computer blocks installers, use the portable ZIP instead, subject to your institution's policies.",
+      "The per-user Windows installer does not need administrator rights. School or university security rules may still block installing or running downloaded apps.",
   },
   {
-    question: "Does EleViewer work without an internet connection?",
+    question: "Can EleViewer read PDFs aloud?",
     answer:
-      "Fully. EleViewer runs 100% locally on Windows 10 and 11. No internet connection is needed to open, edit, or read documents.",
+      "Yes. Open a PDF, select a passage if you want to hear only that section, and press F9 to show Read Aloud. EleViewer uses built-in Windows voices, which can work offline.",
+  },
+  {
+    question: "How can I view Word documents without Microsoft Word?",
+    answer:
+      "Download the per-user Windows installer, then drag a DOCX file onto EleViewer or press Ctrl+O. It is also a free alternative to the discontinued Microsoft Word Viewer. No Office app or admin rights are needed.",
+  },
+  {
+    question: "How do I open an XLSX spreadsheet without Excel?",
+    answer:
+      "EleViewer opens Excel spreadsheets (.xlsx) for free. It displays the data in a table with column headers and formatting, without requiring Microsoft Office.",
+  },
+  {
+    question: "Is there a free PowerPoint viewer for Windows?",
+    answer:
+      "Yes. EleViewer opens .pptx presentations on Windows 10 and 11. Slides display in a slide-by-slide view with text and images.",
+  },
+  {
+    question: "Can I browse the web inside EleViewer?",
+    answer:
+      "Yes. Press Ctrl+T to open the built-in web browser panel beside your documents. Tabs and URLs persist between sessions.",
+  },
+  {
+    question: "Is EleViewer truly free and open source?",
+    answer:
+      "Yes. EleViewer is free and GPLv3 licensed. The Windows installer works for your user without administrator permissions. A separate portable ZIP is also available.",
+  },
+  {
+    question: "Is a portable download available?",
+    answer:
+      "Yes. The download page offers a portable ZIP as an alternative. The main Windows download is a per-user installer that does not need administrator permissions.",
   },
   {
     question: "What is the keyboard shortcut to search inside a file in EleViewer?",
@@ -90,18 +81,15 @@ const faqs = [
       "Yes. EleViewer has a built-in autosave that runs in the background at a configurable interval. You can adjust the autosave frequency in Settings (Alt+S).",
   },
   {
-    question: "Is EleViewer safe to download? Will it trigger antivirus warnings?",
-    answer:
-      "EleViewer's application code is open source (GPLv3 licensed) — you can read every line of its code on GitHub. Windows may show a SmartScreen warning because the app is not yet code-signed. Click 'More info' then 'Run anyway' to proceed. The source code is publicly auditable at github.com/karefined-eng/eleviewer.",
-  },
-  {
     question: "Is EleViewer a good alternative to Sumatra PDF?",
     answer:
-      "Both are free of charge and run as portable executables that don't require installation. The key difference: Sumatra only opens PDFs and ebooks, while EleViewer also opens DOCX, XLSX, PPTX, CSV, HTML, and Markdown — plus it has text-to-speech, a file vault, find & replace, and a built-in web browser.",
+      "Both are free. EleViewer's main download is a per-user installer; a portable ZIP is also available. Sumatra focuses on PDFs and ebooks, while EleViewer also opens DOCX, XLSX, PPTX, CSV, HTML, and Markdown, with text-to-speech, a file vault, find and replace, and a built-in web browser.",
   },
 ]
 
 export function FAQ() {
+  const [showAllQuestions, setShowAllQuestions] = useState(false)
+  const visibleFaqs = showAllQuestions ? faqs : faqs.slice(0, 7)
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "FAQPage",
@@ -132,11 +120,11 @@ export function FAQ() {
           The short answers to the questions that come up before your first study session.
         </p>
       </div>
-      <Accordion.Root type="single" collapsible className="mt-10 grid gap-4 sm:grid-cols-2">
-        {faqs.map((faq, i) => (
+      <Accordion.Root id="faq-questions" type="single" collapsible className="mt-10 grid gap-4 sm:grid-cols-2">
+        {visibleFaqs.map((faq, i) => (
           <Accordion.Item key={faq.question} value={`item-${i}`} className="rounded-3xl border border-border bg-panel p-2">
             <Accordion.Header className="flex">
-              <Accordion.Trigger className="group flex flex-1 items-center justify-between p-4 text-left text-sm font-semibold text-foreground hover:text-accent transition-colors">
+              <Accordion.Trigger className="group flex min-h-11 flex-1 items-center justify-between gap-4 rounded-lg p-4 text-left text-sm font-semibold text-foreground transition-colors hover:text-accent focus-visible:outline-2 focus-visible:outline-accent focus-visible:outline-offset-2">
                 {faq.question}
                 <ChevronDown className="h-4 w-4 shrink-0 transition-transform duration-200 group-data-[state=open]:rotate-180" />
               </Accordion.Trigger>
@@ -147,6 +135,17 @@ export function FAQ() {
           </Accordion.Item>
         ))}
       </Accordion.Root>
+      <button
+        type="button"
+        aria-expanded={showAllQuestions}
+        aria-controls="faq-questions"
+        onClick={() => setShowAllQuestions((show) => !show)}
+        className="mt-6 inline-flex min-h-11 items-center rounded-lg border border-border bg-transparent px-4 text-sm font-medium text-foreground transition-colors hover:bg-panel focus-visible:outline-2 focus-visible:outline-accent focus-visible:outline-offset-[3px]"
+      >
+        {showAllQuestions
+          ? "Show fewer questions"
+          : `Show more questions (${faqs.length - 7})`}
+      </button>
     </section>
   )
 }

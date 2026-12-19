@@ -1,11 +1,12 @@
 import Link from "next/link"
 import { Logo } from "./logo"
-import { GITHUB_URL, RELEASES_URL, LICENSE_URL, ISSUES_URL, LATEST_RELEASE_VERSION, LATEST_RELEASE_SHA256 } from "@/lib/links"
+import { GITHUB_URL, RELEASES_URL, LICENSE_URL, ISSUES_URL, LATEST_RELEASE_VERSION } from "@/lib/links"
+import { CopySha256Button } from "./download-handoff"
 
 export function SiteFooter() {
   return (
     <footer className="border-t border-border">
-      <div className="mx-auto flex max-w-5xl flex-col items-start justify-between gap-6 px-5 py-10 sm:flex-row sm:items-center">
+      <div className="mx-auto flex max-w-5xl flex-col items-start gap-8 px-5 py-10">
         <div className="flex flex-col gap-2">
           <Logo />
           <p className="text-xs text-muted-foreground">
@@ -20,8 +21,11 @@ export function SiteFooter() {
             </a>
             . Free forever.
           </p>
-          <p className="font-mono text-xs text-muted-foreground">
-            v{LATEST_RELEASE_VERSION} · SHA256: {LATEST_RELEASE_SHA256.slice(0, 16)}… ·
+          <p className="flex flex-wrap items-center gap-x-2 font-mono text-xs text-muted-foreground">
+            <span>v{LATEST_RELEASE_VERSION}</span>
+            <span aria-hidden="true">·</span>
+            <CopySha256Button showPreview />
+            <span aria-hidden="true">·</span>
             <a
               href={RELEASES_URL}
               target="_blank"
@@ -34,75 +38,31 @@ export function SiteFooter() {
         </div>
         <nav
           aria-label="Footer navigation"
-          className="flex flex-wrap gap-x-6 gap-y-2 text-[13px] text-muted-foreground"
+          className="grid w-full gap-6 text-[13px] text-muted-foreground sm:grid-cols-3"
         >
-          <Link href="/about" className="transition-colors hover:text-foreground">
-            About
-          </Link>
-          <Link href="/download" className="transition-colors hover:text-foreground">
-            Download
-          </Link>
-          <Link href="/docs" className="transition-colors hover:text-foreground">
-            Documentation
-          </Link>
-          <Link href="/demo" className="transition-colors hover:text-foreground">
-            Live Demo
-          </Link>
-          <Link href="/community" className="transition-colors hover:text-foreground">
-            Community
-          </Link>
-          <Link href="/contact" className="transition-colors hover:text-foreground">
-            Contact
-          </Link>
-          <Link href="/review" className="transition-colors hover:text-foreground">
-            Feedback Hub
-          </Link>
-          <a
-            href={GITHUB_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="transition-colors hover:text-foreground"
-          >
-            GitHub
-          </a>
-          <a
-            href={RELEASES_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="transition-colors hover:text-foreground"
-          >
-            Releases
-          </a>
-          <a
-            href={ISSUES_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="transition-colors hover:text-foreground"
-          >
-            Report a bug
-          </a>
-          <a
-            href={LICENSE_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="transition-colors hover:text-foreground"
-          >
-            GPLv3 License
-          </a>
-          <Link href="/privacy" className="transition-colors hover:text-foreground">
-            Privacy
-          </Link>
-          <Link href="/terms" className="transition-colors hover:text-foreground">
-            Terms
-          </Link>
-          <a
-            href="/llms.txt"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="transition-colors hover:text-foreground font-mono text-xs"
-          >
-            llms.txt
-          </a>
+          <div className="flex flex-col items-start gap-2">
+            <h2 className="font-mono text-xs font-semibold uppercase tracking-wider text-foreground">Product</h2>
+            <Link href="/download" className="transition-colors hover:text-foreground">Download</Link>
+            <Link href="/demo" className="transition-colors hover:text-foreground">Live Demo</Link>
+            <Link href="/docs" className="transition-colors hover:text-foreground">Documentation</Link>
+            <a href={RELEASES_URL} target="_blank" rel="noopener noreferrer" className="transition-colors hover:text-foreground">Releases</a>
+            <Link href="/review" className="transition-colors hover:text-foreground">Feedback Hub</Link>
+          </div>
+          <div className="flex flex-col items-start gap-2">
+            <h2 className="font-mono text-xs font-semibold uppercase tracking-wider text-foreground">Project</h2>
+            <Link href="/about" className="transition-colors hover:text-foreground">About</Link>
+            <a href={GITHUB_URL} target="_blank" rel="noopener noreferrer" className="transition-colors hover:text-foreground">GitHub</a>
+            <Link href="/community" className="transition-colors hover:text-foreground">Community</Link>
+            <a href={ISSUES_URL} target="_blank" rel="noopener noreferrer" className="transition-colors hover:text-foreground">Report a bug</a>
+            <Link href="/contact" className="transition-colors hover:text-foreground">Contact</Link>
+          </div>
+          <div className="flex flex-col items-start gap-2">
+            <h2 className="font-mono text-xs font-semibold uppercase tracking-wider text-foreground">Legal &amp; Meta</h2>
+            <a href={LICENSE_URL} target="_blank" rel="noopener noreferrer" className="transition-colors hover:text-foreground">GPLv3 License</a>
+            <Link href="/privacy" className="transition-colors hover:text-foreground">Privacy</Link>
+            <Link href="/terms" className="transition-colors hover:text-foreground">Terms</Link>
+            <a href="/llms.txt" target="_blank" rel="noopener noreferrer" className="font-mono text-xs transition-colors hover:text-foreground">llms.txt</a>
+          </div>
         </nav>
       </div>
     </footer>
