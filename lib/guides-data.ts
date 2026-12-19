@@ -5,11 +5,11 @@ export const guides = {
   },
   "open-xlsx-without-excel": {
     title: "How to Open XLSX Files Without Microsoft Excel",
-    description: "View XLSX spreadsheets on Windows without Microsoft Excel. EleViewer is free, portable, offline, and needs no admin rights.",
+    description: "Open XLSX files without Excel on Windows 10 or 11. Free portable spreadsheet viewer for local reading, not formulas or editing.",
   },
   "open-pptx-without-powerpoint": {
     title: "How to Open PPTX Files Without Microsoft PowerPoint",
-    description: "View PPTX presentations on Windows without Microsoft PowerPoint. Free, portable, offline, and secure.",
+    description: "Open PPTX presentations without PowerPoint on Windows. Free portable viewer for slide text; animations and exact layouts are not supported.",
   },
   "pdf-text-to-speech-windows": {
     title: "Free PDF Text-to-Speech Reader for Windows",

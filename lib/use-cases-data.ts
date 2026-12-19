@@ -46,14 +46,14 @@ export const useCases = {
     ]
   },
   "universal-document-viewer": {
-    title: "Universal Document Viewer for Windows",
-    description: "Open PDF, DOCX, XLSX, and PPTX files in a single, lightweight Windows application instead of installing bloated software suites.",
-    answer: "EleViewer replaces the need for installing multiple heavy applications like Adobe Acrobat and Microsoft Office. It's an all-in-one universal viewer that handles documents, spreadsheets, and presentations instantly.",
+    title: "Open PDF, DOCX, XLSX, and PPTX in One Windows App",
+    description: "View common document and Office files in one free portable Windows app. EleViewer opens files locally; support and layout vary by format.",
+    answer: "EleViewer is a Windows viewer for PDF, DOCX, XLSX, and PPTX files. Open these files locally in one app without Microsoft Office. It is for reading, not editing, and each format has different limits.",
     points: [
-      "Open multiple file types without switching applications",
-      "Significantly smaller footprint than Microsoft Office",
-      "Starts up instantly on Windows 10 and 11",
-      "Portable design means no installation is required"
+      "Open PDF, DOCX, XLSX, and PPTX files in one app",
+      "Read files stored on your computer",
+      "Use the portable app without a traditional installer",
+      "Works offline after download; format support varies"
     ]
   }
 } as const;

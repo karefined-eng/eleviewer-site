@@ -6,6 +6,7 @@ import { DOWNLOAD_URL } from "@/lib/links"
 import { BreadcrumbJsonLd } from "@/components/breadcrumb-json-ld"
 import { EditorialProof } from "@/components/editorial-proof"
 import { createArticleJsonLd } from "@/lib/editorial"
+import { TrackedDownloadLink } from "@/components/tracked-download-link"
 
 type FormatRow = [string, string, string, string] // Format, Open/View, Text Extraction, Limitations
 
@@ -18,6 +19,7 @@ type Guide = {
   related: [string, string][]
   limitations?: string
   formatMatrix?: FormatRow[]
+  showInlineDownload?: boolean
 }
 
 const guides: Record<string, Guide> = {
@@ -37,23 +39,24 @@ const guides: Record<string, Guide> = {
   },
   "open-xlsx-without-excel": {
     title: "How to Open XLSX Files Without Microsoft Excel",
-    description: "View XLSX spreadsheets on Windows without Microsoft Excel. EleViewer is free, portable, offline, and needs no admin rights.",
+    description: "Open XLSX files without Excel on Windows 10 or 11. EleViewer is a free portable viewer for spreadsheet data, not formulas or editing.",
     question: "What is a free way to open an XLSX file without Excel?",
-    answer: "EleViewer opens XLSX spreadsheets on Windows 10 and 11 without Microsoft Excel. Use the portable .exe to inspect spreadsheet data locally, without an Office subscription or installation.",
+    answer: "EleViewer is a free Windows app for opening and reading XLSX files without Microsoft Excel. It shows spreadsheet cell values locally, but it does not edit cells or calculate formulas. It is a desktop viewer, not an online spreadsheet editor.",
     steps: [
       "Download EleViewer for Windows.", 
-      "Run the portable .exe from your desktop, USB drive, or course folder.", 
-      "Press Ctrl+O or drag-and-drop the .xlsx file.", 
-      "Use the native table view to inspect the spreadsheet cells and keep your work local."
+      "Open the app from the folder where you saved it.", 
+      "Press Ctrl+O or drag your .xlsx file into the app.", 
+      "Read the spreadsheet data in the table view. Your file stays on your computer."
     ],
     limitations: "The XLSX viewer displays cell values and text data. It does not support formula evaluation, editing cells, charts, pivot tables, macros, or complex conditional formatting.",
     related: [["Open DOCX without Word", "/guides/open-docx-without-word"], ["Office viewer alternative", "/alternatives/microsoft-office-viewer"], ["Download EleViewer", "/download"]],
+    showInlineDownload: true,
   },
   "open-pptx-without-powerpoint": {
     title: "How to Open PPTX Files Without Microsoft PowerPoint",
-    description: "View PPTX presentations on Windows without Microsoft PowerPoint. Free, portable, offline, and secure.",
+    description: "Open PPTX files without PowerPoint on Windows 10 or 11 with a free portable viewer. Read slide text; animations and exact layouts are not supported.",
     question: "Can you view a PPTX presentation without PowerPoint?",
-    answer: "Yes, EleViewer opens PPTX presentations on Windows without Microsoft PowerPoint. It extracts text and slide contents for quick reading and study, without needing an Office license.",
+    answer: "Yes. EleViewer opens PPTX files on Windows without PowerPoint and extracts slide text for reading. It is a viewer, not a presentation editor, and does not recreate full slide layouts.",
     steps: [
       "Download EleViewer.", 
       "Double-click the .exe to open the app.", 
@@ -163,6 +166,16 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
           <div className="mt-10 rounded-xl border border-border bg-panel/50 p-6">
             <h2 className="text-xl font-semibold">{guide.question}</h2>
             <p className="mt-3 leading-7 text-muted-foreground">{guide.answer}</p>
+            {guide.showInlineDownload && (
+              <TrackedDownloadLink
+                href={DOWNLOAD_URL}
+                eventName="download_clicked"
+                location="guide_xlsx"
+                className="mt-5 inline-flex h-11 items-center justify-center rounded-lg bg-primary px-6 text-sm font-medium text-primary-foreground transition-opacity hover:opacity-90"
+              >
+                Download EleViewer for Windows
+              </TrackedDownloadLink>
+            )}
           </div>
           
           <section className="mt-12">

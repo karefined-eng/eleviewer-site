@@ -275,18 +275,18 @@ export const DOCS_TOPICS: DocTopic[] = [
   },
   {
     slug: "office-viewers",
-    title: "Opening Word & PowerPoint (No Office needed)",
+    title: "Open DOCX, XLSX, and PPTX Without Microsoft Office",
     category: "Document Readers & Viewers",
     categorySlug: "workstations",
     eyebrow: "Native Inspection",
-    description: "Open Word docs, Excel sheets, and PowerPoints completely free.",
+    description: "Read DOCX, XLSX, and PPTX files on Windows without Microsoft Office. EleViewer is a local viewer; it does not replace Office editing features.",
     sections: [
       {
         id: "native-office-parsing",
-        title: "Read Microsoft files for free",
+        title: "Read Office files on Windows",
         paragraphs: [
-          "Don't have a Microsoft Office subscription? Who cares. EleViewer opens your school's Word documents, Excel sheets, and PowerPoints directly.",
-          "It's super lightweight, meaning it opens them instantly even if your laptop is struggling."
+          "EleViewer opens DOCX, XLSX, and PPTX files on Windows without Microsoft Office. Open files stored on your computer in one app.",
+          "EleViewer is a viewer, not an Office replacement. You can read supported content, but you cannot edit Word documents, calculate spreadsheet formulas, or recreate full PowerPoint layouts."
         ]
       },
       {
@@ -295,9 +295,9 @@ export const DOCS_TOPICS: DocTopic[] = [
         table: {
           headers: ["File type", "Extension", "What you can do"],
           rows: [
-            ["Word", ".docx", "Read the text, view tables, and use the read-aloud voice."],
-            ["Excel", ".xlsx", "Swap between tabs, read rows, and search for data."],
-            ["PowerPoint", ".pptx", "Look through slides one by one and read the bullet points."]
+            ["Word", ".docx", "Read text, headings, basic tables, and common images; editing is not supported."],
+            ["Excel", ".xlsx", "Inspect cell values and text; formula calculation and editing are not supported."],
+            ["PowerPoint", ".pptx", "Read extracted slide text; animations and exact slide layouts are not supported."]
           ]
         }
       }

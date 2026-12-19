@@ -43,13 +43,13 @@ export function MobileReminder() {
   return (
     <div className="mx-auto mt-8 block max-w-sm rounded-xl border border-border bg-panel p-5 text-left shadow-sm">
       <div className="mb-3 inline-flex items-center gap-2 rounded-full border border-border bg-panel px-3 py-1 font-mono text-xs font-medium text-muted-foreground uppercase tracking-wider">
-        💡 Desktop App Only
+        Windows App · Desktop Only
       </div>
       <h3 className="mb-2 text-xl font-semibold text-foreground">
         Browsing on your phone?
       </h3>
       <p className="mb-5 text-sm leading-relaxed text-muted-foreground">
-        EleViewer is a lightweight, portable workspace for your PC. Send the link to your laptop now to try it out later.
+        EleViewer runs on Windows 10 and 11, not on phones. Send the download link to your Windows computer to try it later.
       </p>
 
       <div className="flex flex-col gap-3">
