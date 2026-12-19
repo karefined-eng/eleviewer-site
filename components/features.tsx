@@ -27,6 +27,7 @@ const features = [
     body: "Read PDFs and selected passages aloud with built-in Windows voices, even when you are offline.",
     docLinks: [
       { href: "/docs/pdf-and-tts#universal-tts", label: "Learn about Read Aloud" },
+      { href: "/guides/pdf-text-to-speech-windows", label: "PDF text-to-speech guide" },
     ],
   },
   {

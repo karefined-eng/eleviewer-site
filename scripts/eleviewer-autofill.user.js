@@ -10,7 +10,7 @@
 // @match        https://www.producthunt.com/products/new
 // @match        https://sourceforge.net/projects/register/
 // @match        https://www.softpedia.com/developers/add-program.php
-// @match        https://www.mgeek.com/files/submit/
+// @match        https://www.majorgeeks.com/files/submit/
 // @match        https://filehippo.com/submit-software/
 // @match        https://www.fosshub.com/submit.html
 // @grant        GM_setClipboard

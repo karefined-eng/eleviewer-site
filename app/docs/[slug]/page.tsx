@@ -215,6 +215,25 @@ export default async function DocTopicPage({
 
         <EditorialProof />
 
+        {topic.relatedLinks && topic.relatedLinks.length > 0 && (
+          <nav aria-label="Related guides and comparisons" className="border-t border-border pt-6">
+            <h2 className="font-mono text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+              Related guides &amp; comparisons
+            </h2>
+            <div className="mt-3 flex flex-wrap gap-x-6 gap-y-2">
+              {topic.relatedLinks.map((link) => (
+                <Link
+                  key={link.href}
+                  href={link.href}
+                  className="text-sm text-foreground underline underline-offset-4 transition-colors hover:text-accent"
+                >
+                  {link.label}
+                </Link>
+              ))}
+            </div>
+          </nav>
+        )}
+
         {/* Article Pagination (Next / Previous) */}
         <div className="mt-8 pt-8 border-t border-border grid grid-cols-1 sm:grid-cols-2 gap-4">
           {prevTopic ? (

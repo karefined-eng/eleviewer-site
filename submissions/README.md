@@ -27,16 +27,16 @@ Generated from single source of truth: `lib/submission-kit.ts`
 - winget
 
 ## Key Features
-- Portable single .exe — no installer, no admin rights required
-- Opens DOCX, XLSX, PPTX, PDF, Markdown, CSV, HTML, TXT
-- PDF text-to-speech with native Windows SAPI voices (offline)
-- Vault sidebar for organizing course folders
+- Per-user Windows installer and portable ZIP — no admin rights required
+- Read-only viewing for PDF, DOCX, XLSX (not legacy .xls), and PPTX
+- Editing for Markdown, CSV, HTML, and TXT files
+- PDF text-to-speech with native Windows voices and offline fallback (F9)
+- Vault sidebar for organizing local course folders
 - Session restore — reopens tabs and reading positions
 - Split-screen web browser panel (Ctrl+T)
 - Quick switcher — fuzzy search recent files (Ctrl+Q)
 - Persistent bookmarks across sessions
-- Zero telemetry, fully offline, no account needed
-- GPLv3 open source — auditable, modifiable, redistributable
+- No usage telemetry in the desktop app, no account needed, GPLv3 open source
 
 ## Target Audience
 - Students (high school, university)
@@ -55,16 +55,16 @@ Generated from single source of truth: `lib/submission-kit.ts`
 
 ## Comparisons
 ### Sumatra PDF
-Sumatra is faster for raw PDF viewing but lacks DOCX/XLSX/PPTX support, text-to-speech, web panel, and markdown editing.
+Sumatra is a lightweight PDF/ebook reader, while EleViewer adds read-only DOCX/XLSX/PPTX viewing, PDF text-to-speech, a web panel, and Markdown editing.
 
 ### Microsoft Word Viewer
-Discontinued. EleViewer is actively maintained, supports more formats, and includes TTS + vault + session restore.
+Discontinued. EleViewer is actively maintained, supports multiple Office and document formats, and includes PDF Read Aloud, vault folders, and session restore.
 
 ### FreeFileViewer
-Ad-supported, 30-day trial limit. EleViewer is free, open-source, no trial, no ads.
+Supports 200+ file formats including audio/video with a basic viewer interface. EleViewer focuses on PDF/Office reading with dark mode, PDF TTS, vault folders, and GPLv3 open source.
 
 ### Adobe Reader
-Heavy, cloud-connected, telemetry. EleViewer is ~135MB portable, offline, zero-telemetry.
+Full-featured PDF suite with cloud features and telemetry defaults. EleViewer is a portable-capable, local-first Windows workspace with no desktop usage telemetry.
 
 ## Screenshots
 - EleViewer — Portable Windows Document Viewer & Study Workspace: https://eleviewer.vercel.app/opengraph-image
@@ -74,4 +74,4 @@ Heavy, cloud-connected, telemetry. EleViewer is ~135MB portable, offline, zero-t
 - Split-screen web browser panel (Ctrl+T): https://eleviewer.vercel.app/screenshot-split.png
 
 ---
-*Generated: 2026-12-19T15:02:34.476Z*
+*Generated: 2026-12-19T16:50:03.852Z*

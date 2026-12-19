@@ -1,9 +1,9 @@
 {
   "platform": "MajorGeeks",
-  "url": "https://www.mgeek.com/files/details/eleviewer/",
+  "url": "https://www.majorgeeks.com/files/details/eleviewer.html",
   "fields": {
     "title": "EleViewer v1.3.7",
-    "description": "EleViewer is a free, open-source portable Windows study workspace. It opens DOCX, XLSX, PPTX, PDF, Markdown, CSV, HTML, and TXT files in one ~135MB executable — no Microsoft Office, no installer, no admin rights, no account. Built-in PDF text-to-speech uses native Windows voices (SAPI) for hands-free reading. Features include a vault sidebar for course folders, session restore, split-screen web browser, quick switcher (Ctrl+Q), and persistent bookmarks. Zero telemetry, fully offline, GPLv3 licensed. Ideal for students, researchers, and anyone on locked-down or shared computers.",
+    "description": "EleViewer is a free, open-source Windows study workspace with a per-user installer and portable ZIP option — no Microsoft Office, no admin rights, and no account required. Open PDF, DOCX, XLSX, and PPTX files for local reading, plus edit Markdown, CSV, HTML, and TXT. Includes offline PDF text-to-speech using native Windows voices, a vault sidebar for course folders, session restore, split-screen web panel (Ctrl+T), quick switcher (Ctrl+Q), and persistent bookmarks. GPLv3 licensed with zero usage telemetry in the desktop app.",
     "author": "karefined-eng",
     "homepage": "https://eleviewer.vercel.app",
     "download": "https://eleviewer.vercel.app/download",

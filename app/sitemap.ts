@@ -91,21 +91,25 @@ export default function sitemap(): MetadataRoute.Sitemap {
       url: `${baseUrl}/alternatives/microsoft-office-viewer`,
       changeFrequency: "monthly",
       priority: 0.8,
+      lastModified: EDITORIAL_UPDATED_AT,
     },
     {
       url: `${baseUrl}/alternatives/adobe-reader`,
       changeFrequency: "monthly",
       priority: 0.8,
+      lastModified: EDITORIAL_UPDATED_AT,
     },
     {
       url: `${baseUrl}/alternatives/freefileviewer`,
       changeFrequency: "monthly",
       priority: 0.8,
+      lastModified: EDITORIAL_UPDATED_AT,
     },
     {
       url: `${baseUrl}/alternatives/sumatra-pdf`,
       changeFrequency: "monthly",
       priority: 0.8,
+      lastModified: EDITORIAL_UPDATED_AT,
     },
     ...[
       "open-docx-without-word",
@@ -118,11 +122,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
       url: `${baseUrl}/guides/${slug}`,
       changeFrequency: "monthly" as const,
       priority: 0.8,
+      lastModified: EDITORIAL_UPDATED_AT,
     })),
     ...["students", "offline-study", "school-computers", "distraction-free-study", "universal-document-viewer"].map((slug) => ({
       url: `${baseUrl}/use-cases/${slug}`,
       changeFrequency: "monthly" as const,
       priority: 0.8,
+      lastModified: EDITORIAL_UPDATED_AT,
     })),
     {
       url: `${baseUrl}/privacy`,

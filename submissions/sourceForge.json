@@ -3,13 +3,13 @@
   "url": "https://sourceforge.net/projects/eleviewer/",
   "fields": {
     "name": "EleViewer",
-    "short_description": "EleViewer is a ~135MB portable Windows app that opens DOCX, XLSX, PPTX, PDF, Markdown, CSV, HTML, and TXT files without Microsoft Office. Includes built-in PDF text-to-speech, vault sidebar, session restore, and zero telemetry.",
-    "full_description": "EleViewer solves a specific problem: students and researchers juggle several heavy apps just to read a PDF, write notes, and view a Word document or spreadsheet. It brings those workflows into one ~135 MB Windows study workspace with built-in text-to-speech for PDFs.\n\nFile Support: Opens & edits DOCX, XLSX, PPTX, PDF, Markdown, CSV, HTML, and TXT — all in one workspace.\n\nReading & Study Tools:\n- PDF text-to-speech — reads lectures/PDFs aloud for hands-free studying using native Windows SAPI voices (works offline)\n- Persistent bookmarks — never lose your place, even in 400-page textbooks\n- Split-screen web browser — press Ctrl+T to research side-by-side with your documents\n\nOrganization:\n- Vault sidebar — one-click access to course folders\n- Quick switcher — fuzzy file search like VSCode (Ctrl+Q)\n- Session restore — reopens all tabs right where you left off\n\nSpecs:\n- ~135 MB per-user Windows installer (no admin rights needed); portable ZIP also available\n- No account, no telemetry — files stay local\n- Windows 10 & 11 (64-bit)\n- GPLv3 open source\n- SHA256: B18C5BB148B454FF3B1C0B79F40F24695F9BBC8B47E32B1CC08BEB853086AD95",
+    "short_description": "EleViewer is a free, open-source Windows app (~135 MB) that opens DOCX, XLSX, PPTX, PDF, Markdown, CSV, HTML, and TXT offline without Microsoft Office. Includes PDF text-to-speech, course-folder sidebar, session restore, and no desktop telemetry.",
+    "full_description": "EleViewer brings common study and office files into one ~135 MB Windows desktop workspace with built-in offline text-to-speech for PDFs.\n\nFile Support:\n- Read-only viewing for PDF, DOCX, XLSX (not legacy .xls), and PPTX\n- Viewing and editing for Markdown, CSV, HTML, and TXT\n\nReading & Study Tools:\n- PDF text-to-speech — reads text-based PDFs aloud offline with native Windows voices and Windows Speech fallback (F9)\n- Persistent bookmarks — save exact page and scroll positions\n- Split-screen web panel — press Ctrl+T to research beside your documents\n\nOrganization:\n- Vault sidebar — one-click access to local course folders\n- Quick switcher — fuzzy search recent and pinned files (Ctrl+Q)\n- Session restore — reopens tabs where you left off\n\nSpecs:\n- ~135 MB per-user Windows installer (no admin rights needed); portable ZIP also available\n- No account, no usage telemetry in the desktop app — files stay local\n- Windows 10 & 11 (64-bit)\n- GPLv3 open source\n- Installer SHA256: B18C5BB148B454FF3B1C0B79F40F24695F9BBC8B47E32B1CC08BEB853086AD95",
     "homepage": "https://eleviewer.vercel.app",
     "download_url": "https://eleviewer.vercel.app/download",
     "license": "GNU General Public License v3 (GPLv3)",
     "operating_system": "Windows 10, Windows 11",
-    "programming_language": "TypeScript/React (frontend), Rust/Tauri (desktop)",
+    "programming_language": "Python (Qt6 / PySide / QtWebEngine, compiled with Nuitka)",
     "categories": [
       "Document Viewers",
       "Education",

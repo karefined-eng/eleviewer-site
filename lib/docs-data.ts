@@ -27,6 +27,7 @@ export interface DocTopic {
   description: string;
   eyebrow: string;
   sections: DocSection[];
+  relatedLinks?: { label: string; href: string }[];
 }
 
 export interface DocCategory {
@@ -54,7 +55,7 @@ export const DOCS_CATEGORIES: DocCategory[] = [
       { slug: "pdf-and-tts", title: "PDF Read Aloud and bookmarks" },
       { slug: "markdown-editor", title: "Markdown notes editor" },
       { slug: "csv-table", title: "Spreadsheets without the headache" },
-      { slug: "office-viewers", title: "Open Word and PowerPoint without Office" },
+      { slug: "office-viewers", title: "Open Word, Excel & PowerPoint without Office" },
       { slug: "html-and-web", title: "Side-by-side web browsing" },
     ],
   },
@@ -133,6 +134,11 @@ export const DOCS_TOPICS: DocTopic[] = [
           "3. Press Ctrl+Q anytime to instantly search through your files without clicking through five different folders."
         ]
       }
+    ],
+    relatedLinks: [
+      { label: "Portable document viewer guide", href: "/guides/portable-document-viewer" },
+      { label: "Compare EleViewer alternatives", href: "/alternatives" },
+      { label: "PDF text-to-speech guide", href: "/guides/pdf-text-to-speech-windows" },
     ]
   },
   {
@@ -179,7 +185,7 @@ export const DOCS_TOPICS: DocTopic[] = [
     category: "Document Readers & Viewers",
     categorySlug: "workstations",
     eyebrow: "Reading Tools",
-    description: "Open a PDF, save your place, and use Read Aloud to listen to textbook pages while you study, review, commute, or work at home.",
+    description: "Open PDFs on Windows, save exact page bookmarks, and use offline Read Aloud (F9) with Windows Speech fallback for hands-free studying.",
     sections: [
       {
         id: "pdf-navigation",
@@ -192,15 +198,15 @@ export const DOCS_TOPICS: DocTopic[] = [
         id: "universal-tts",
         title: "Storytime (Read Aloud)",
         paragraphs: [
-          "Press F9 or click the little Speaker icon when you're looking at a document.",
+          "Press F9 or click the little Speaker icon when you have a text-based PDF open. Read Aloud is specifically for PDFs (not DOCX, TXT, or Markdown).",
           "Highlight a paragraph and press F9 to only read that specific part. If you don't highlight anything, it just starts reading from where you're looking.",
           "You can adjust the speed too—speed it up if you're cramming, or slow it down to actually absorb the information.",
-          "If the local speech engine cannot initialize or restart, EleViewer falls back to Windows Speech so Read Aloud can recover."
+          "In v1.3.7, if the offline speech engine cannot initialize or restart, EleViewer falls back to Windows Speech so Read Aloud can recover."
         ],
         notice: {
           type: "important",
           label: "No voice?",
-          message: "If it's totally silent, make sure Windows actually has an English voice installed. Go to Windows Settings -> Time & Language -> Speech and check your voices."
+          message: "If it's totally silent, make sure the PDF has selectable text (scanned image-only PDFs without OCR cannot be read aloud) and that Windows has an English voice installed under Settings -> Time & Language -> Speech."
         }
       },
       {
@@ -211,6 +217,11 @@ export const DOCS_TOPICS: DocTopic[] = [
           "It saves your exact page and scroll position. Just open the Bookmarks Panel (Ctrl+Alt+B) tomorrow and click it to jump right back. Period."
         ]
       }
+    ],
+    relatedLinks: [
+      { label: "PDF text-to-speech guide", href: "/guides/pdf-text-to-speech-windows" },
+      { label: "EleViewer vs Sumatra PDF", href: "/alternatives/sumatra-pdf" },
+      { label: "Adobe Reader alternative", href: "/alternatives/adobe-reader" },
     ]
   },
   {
@@ -282,32 +293,48 @@ export const DOCS_TOPICS: DocTopic[] = [
   },
   {
     slug: "office-viewers",
-    title: "Open DOCX, XLSX, and PPTX Without Microsoft Office",
+    title: "DOCX, XLSX & PPTX Viewer for Windows (No Office)",
     category: "Document Readers & Viewers",
     categorySlug: "workstations",
-    eyebrow: "Native Inspection",
-    description: "Read DOCX, XLSX, and PPTX files on Windows without Microsoft Office. EleViewer is a local viewer; it does not replace Office editing features.",
+    eyebrow: "Desktop Viewer App",
+    description: "Free end-user Windows desktop app—not a developer office viewer library—to read DOCX, XLSX, and PPTX files offline without Microsoft Office.",
     sections: [
       {
         id: "native-office-parsing",
-        title: "Read Office files on Windows",
+        title: "Read Office files in a standalone Windows app",
         paragraphs: [
-          "EleViewer opens DOCX, XLSX, and PPTX files on Windows without Microsoft Office. Open files stored on your computer in one app.",
-          "EleViewer is a viewer, not an Office replacement. You can read supported content, but you cannot edit Word documents, calculate spreadsheet formulas, or recreate full PowerPoint layouts."
-        ]
+          "EleViewer is an end-user Windows desktop application that opens DOCX, XLSX, and PPTX files locally without Microsoft Office. In v1.3.7, DOCX, PPTX, and XLSX documents load asynchronously in the background so your workspace stays responsive while larger files open.",
+          "EleViewer is a read-only viewer for Office files, not a Microsoft Office replacement. You can inspect supported text and table values locally, but you cannot edit Word documents, calculate spreadsheet formulas, or recreate exact PowerPoint slide layouts."
+        ],
+        notice: {
+          type: "important",
+          label: "Desktop app — not an office viewer library",
+          message: "EleViewer is a free, open-source Windows application for end users. It is not a programming library, SDK, NuGet package, or embeddable office viewer component for developers."
+        }
       },
       {
         id: "supported-office-formats",
-        title: "What it can open",
+        title: "Supported Office formats and limits",
         table: {
           headers: ["File type", "Extension", "What you can do"],
           rows: [
-            ["Word", ".docx", "Read text, headings, basic tables, and common images; editing is not supported."],
-            ["Excel", ".xlsx", "Inspect cell values and text; formula calculation and editing are not supported."],
-            ["PowerPoint", ".pptx", "Read extracted slide text; animations and exact slide layouts are not supported."]
+            ["Word", ".docx", "Read text, headings, basic tables, and common images; editing, comments, and tracked changes are not supported."],
+            ["Excel", ".xlsx", "Inspect cell values and text; formula calculation, editing, and charts are not supported."],
+            ["PowerPoint", ".pptx", "Read extracted slide text and bullet hierarchy; editing, animations, and exact slide layouts are not supported."]
           ]
+        },
+        notice: {
+          type: "note",
+          label: "Legacy .xls files",
+          message: "Only modern XML-based .xlsx spreadsheets are listed as supported here. Legacy binary Excel (.xls) files are not supported by the Office viewer—re-save them as .xlsx or .csv if you need to open them."
         }
       }
+    ],
+    relatedLinks: [
+      { label: "Open XLSX without Excel", href: "/guides/open-xlsx-without-excel" },
+      { label: "Open PPTX without PowerPoint", href: "/guides/open-pptx-without-powerpoint" },
+      { label: "Microsoft Office Viewer alternative", href: "/alternatives/microsoft-office-viewer" },
+      { label: "FreeFileViewer alternative", href: "/alternatives/freefileviewer" },
     ]
   },
   {

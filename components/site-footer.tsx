@@ -38,7 +38,7 @@ export function SiteFooter() {
         </div>
         <nav
           aria-label="Footer navigation"
-          className="grid w-full gap-6 text-[13px] text-muted-foreground sm:grid-cols-3"
+          className="grid w-full gap-6 text-[13px] text-muted-foreground sm:grid-cols-2 md:grid-cols-4"
         >
           <div className="flex flex-col items-start gap-2">
             <h2 className="font-mono text-xs font-semibold uppercase tracking-wider text-foreground">Product</h2>
@@ -47,6 +47,14 @@ export function SiteFooter() {
             <Link href="/docs" className="transition-colors hover:text-foreground">Documentation</Link>
             <a href={RELEASES_URL} target="_blank" rel="noopener noreferrer" className="transition-colors hover:text-foreground">Releases</a>
             <Link href="/review" className="transition-colors hover:text-foreground">Feedback Hub</Link>
+          </div>
+          <div className="flex flex-col items-start gap-2">
+            <h2 className="font-mono text-xs font-semibold uppercase tracking-wider text-foreground">Resources</h2>
+            <Link href="/guides" className="transition-colors hover:text-foreground">Guides</Link>
+            <Link href="/use-cases" className="transition-colors hover:text-foreground">Use Cases</Link>
+            <Link href="/alternatives" className="transition-colors hover:text-foreground">Alternatives</Link>
+            <Link href="/guides/pdf-text-to-speech-windows" className="transition-colors hover:text-foreground">PDF Read Aloud</Link>
+            <Link href="/guides/portable-document-viewer" className="transition-colors hover:text-foreground">Portable Viewer</Link>
           </div>
           <div className="flex flex-col items-start gap-2">
             <h2 className="font-mono text-xs font-semibold uppercase tracking-wider text-foreground">Project</h2>

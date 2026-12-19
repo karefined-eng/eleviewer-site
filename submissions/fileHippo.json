@@ -4,7 +4,7 @@
   "fields": {
     "name": "EleViewer",
     "version": "1.3.7",
-    "description": "EleViewer is a ~135MB portable Windows app that opens DOCX, XLSX, PPTX, PDF, Markdown, CSV, HTML, and TXT files without Microsoft Office. Includes built-in PDF text-to-speech, vault sidebar, session restore, and zero telemetry.",
+    "description": "EleViewer is a free, open-source Windows app (~135 MB) that opens DOCX, XLSX, PPTX, PDF, Markdown, CSV, HTML, and TXT offline without Microsoft Office. Includes PDF text-to-speech, course-folder sidebar, session restore, and no desktop telemetry.",
     "license": "Free (GPLv3)",
     "developer": "karefined-eng",
     "file_size": "~135 MB",

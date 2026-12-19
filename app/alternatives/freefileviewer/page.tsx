@@ -1,19 +1,33 @@
 import type { Metadata } from "next"
 import { SiteHeader } from "@/components/site-header"
 import { SiteFooter } from "@/components/site-footer"
-import { DOWNLOAD_URL } from "@/lib/links"
+import { DOWNLOAD_URL, PORTABLE_DOWNLOAD_URL } from "@/lib/links"
 import { BreadcrumbJsonLd } from "@/components/breadcrumb-json-ld"
 import { RelatedAlternatives } from "@/components/related-alternatives"
 import { EditorialProof } from "@/components/editorial-proof"
 import { createArticleJsonLd } from "@/lib/editorial"
 
+const pageTitle = "FreeFileViewer Alternative for Windows | EleViewer"
 const pageDescription =
-  "A modern, open-source alternative to FreeFileViewer with a unified study workspace, dark mode, and built-in PDF text-to-speech."
+  "A free, open-source Windows alternative to FreeFileViewer with a unified study workspace, dark mode, and offline PDF text-to-speech."
+const pageUrl = "https://eleviewer.vercel.app/alternatives/freefileviewer"
 
 export const metadata: Metadata = {
-  title: "FreeFileViewer Alternative for Windows", 
+  title: pageTitle,
   description: pageDescription,
-  alternates: { canonical: "https://eleviewer.vercel.app/alternatives/freefileviewer" } 
+  alternates: { canonical: pageUrl },
+  openGraph: {
+    title: pageTitle,
+    description: pageDescription,
+    url: pageUrl,
+    images: [{ url: "/opengraph-image", width: 1200, height: 630 }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: pageTitle,
+    description: pageDescription,
+    images: ["/opengraph-image"],
+  },
 }
 
 const rows = [
@@ -89,11 +103,16 @@ export default function FreeFileViewerAlternative() {
           <section className="mt-12 rounded-xl border border-border bg-panel/50 p-6">
             <h2 className="text-xl font-semibold">Try EleViewer</h2>
             <p className="mt-3 leading-7 text-muted-foreground">
-              Open your course and work documents in a fast, open-source workspace that respects your privacy.
+              Open your course and work documents in an offline, open-source workspace with no desktop app telemetry.
             </p>
-            <a href={DOWNLOAD_URL} className="mt-6 inline-flex h-11 items-center justify-center rounded-lg bg-primary px-6 text-sm font-medium text-primary-foreground transition-opacity hover:opacity-90">
-              Download the portable app
-            </a>
+            <div className="mt-6 flex flex-wrap gap-3">
+              <a href={DOWNLOAD_URL} className="inline-flex h-11 items-center justify-center rounded-lg bg-primary px-6 text-sm font-medium text-primary-foreground transition-opacity hover:opacity-90">
+                Download for Windows
+              </a>
+              <a href={PORTABLE_DOWNLOAD_URL} className="inline-flex h-11 items-center justify-center rounded-lg border border-border bg-transparent px-6 text-sm font-medium text-foreground transition-colors hover:bg-panel">
+                Download portable ZIP
+              </a>
+            </div>
           </section>
 
           <hr className="my-16 border-border" />

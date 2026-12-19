@@ -1,4 +1,5 @@
 import type { Metadata } from "next"
+import Link from "next/link"
 import { notFound } from "next/navigation"
 import { SiteHeader } from "@/components/site-header"
 import { SiteFooter } from "@/components/site-footer"
@@ -10,16 +11,28 @@ import { TrackedDownloadLink } from "@/components/tracked-download-link"
 
 type FormatRow = [string, string, string, string] // Format, Open/View, Text Extraction, Limitations
 
+type GuideFaq = {
+  question: string
+  answer: string
+}
+
 type Guide = {
   title: string
   description: string
   question: string
   answer: string
+  keyFacts?: [string, string][]
   steps: string[]
   related: [string, string][]
+  notice?: {
+    label: string
+    message: string
+  }
   limitations?: string
   formatMatrix?: FormatRow[]
+  faqs?: GuideFaq[]
   showInlineDownload?: boolean
+  inlineDownloadLocation?: string
 }
 
 const guides: Record<string, Guide> = {
@@ -35,36 +48,127 @@ const guides: Record<string, Guide> = {
       "EleViewer is a viewer, not an editor. You can copy text but not modify the original document."
     ],
     limitations: "EleViewer provides a clean reading view for text, headings, basic tables, and common images. It does not support editing, saving changes, tracked changes, comments, macros, complex charts, or embedded objects.",
-    related: [["Open XLSX without Excel", "/guides/open-xlsx-without-excel"], ["Portable document viewer", "/guides/portable-document-viewer"], ["EleViewer for students", "/use-cases/students"]],
+    related: [
+      ["Open XLSX without Excel", "/guides/open-xlsx-without-excel"],
+      ["Portable document viewer", "/guides/portable-document-viewer"],
+      ["PDF text-to-speech guide", "/guides/pdf-text-to-speech-windows"],
+      ["EleViewer for students", "/use-cases/students"],
+    ],
   },
   "open-xlsx-without-excel": {
-    title: "How to Open XLSX Files Without Microsoft Excel",
-    description: "Open XLSX files without Excel on Windows 10 or 11. EleViewer is a free portable viewer for spreadsheet data, not formulas or editing.",
-    question: "What is a free way to open an XLSX file without Excel?",
-    answer: "EleViewer is a free Windows app for opening and reading XLSX files without Microsoft Excel. It shows spreadsheet cell values locally, but it does not edit cells or calculate formulas. It is a desktop viewer, not an online spreadsheet editor.",
-    steps: [
-      "Download EleViewer for Windows.", 
-      "Open the app from the folder where you saved it.", 
-      "Press Ctrl+O or drag your .xlsx file into the app.", 
-      "Read the spreadsheet data in the table view. Your file stays on your computer."
+    title: "How to Open XLSX & Excel Files Without Excel (Free Windows App)",
+    description: "Open XLSX files without Excel on Windows 10/11 with a free offline app. No upload or install. Desktop viewer (not a web tool or library); .xlsx only, not .xls.",
+    question: "How can I open an XLSX or Excel file without Microsoft Excel?",
+    answer: "Use EleViewer, a free, open-source offline desktop app for Windows 10 and 11. It opens .xlsx and .csv files locally so you can read spreadsheet cell values without Microsoft Excel, a subscription, an account, or cloud uploads. EleViewer is an end-user Windows viewer—not an online converter and not a developer or office viewer library.",
+    keyFacts: [
+      ["App type", "Free offline Windows 10/11 app (not a web tool or library)"],
+      ["Supported sheets", ".xlsx (read-only) and .csv (table & raw text)"],
+      ["Legacy .xls", "Not documented as supported — convert to .xlsx first"],
+      ["Install & privacy", "Portable ~135 MB .exe, no admin rights, zero uploads"],
     ],
-    limitations: "The XLSX viewer displays cell values and text data. It does not support formula evaluation, editing cells, charts, pivot tables, macros, or complex conditional formatting.",
-    related: [["Open DOCX without Word", "/guides/open-docx-without-word"], ["Office viewer alternative", "/alternatives/microsoft-office-viewer"], ["Download EleViewer", "/download"]],
+    steps: [
+      "Download the portable EleViewer .exe for Windows 10 or 11 (about 135 MB; no installer or admin rights required).",
+      "Open the executable directly from your Downloads folder, course folder, or USB drive.",
+      "Press Ctrl+O or drag your .xlsx file (or .csv file) into the window. Larger files load asynchronously so the workspace stays responsive.",
+      "Read spreadsheet cell values in the local table view. Your file stays on your computer, and .xlsx files open read-only.",
+    ],
+    notice: {
+      label: "Legacy .xls note",
+      message: "EleViewer documents support for modern .xlsx and .csv files only—not older binary .xls (Excel 97–2003) files. If you have a .xls file, convert it to .xlsx or .csv first using LibreOffice Calc or Excel for the web, then open the converted file offline in EleViewer.",
+    },
+    formatMatrix: [
+      [".xlsx", "Read-only table view (async load in v1.3.7)", "Cell values & text data", "No editing, formula calculation, charts, pivot tables, macros, or complex conditional formatting"],
+      [".csv", "Table view & raw text view", "Full text", "Plain delimited text only (no formulas or styling)"],
+      [".xls (legacy)", "Not supported / unverified", "Convert to .xlsx or .csv first", "Legacy binary Excel 97–2003 format; convert in LibreOffice Calc or Excel Web before opening"],
+    ],
+    limitations: "EleViewer is a read-only desktop viewer for .xlsx files: it displays saved cell values and text data, not live formulas or interactive spreadsheets. It does not support editing .xlsx cells, formula evaluation, charts, pivot tables, macros, or complex conditional formatting. It is an end-user Windows app, not an online converter or coding library.",
+    faqs: [
+      {
+        question: "Does EleViewer open legacy .xls files?",
+        answer: "No. EleViewer only documents support for modern .xlsx (Office Open XML) and .csv spreadsheets. Legacy binary .xls files (Excel 97–2003) are not documented as supported. Convert .xls files to .xlsx or .csv first using LibreOffice Calc or Excel for the web, then open the converted file offline in EleViewer.",
+      },
+      {
+        question: "Is EleViewer an online Excel viewer or a coding library?",
+        answer: "No to both. EleViewer is a free, open-source (GPLv3) offline desktop application for Windows 10 and 11. It processes files locally with no uploads and is not an embeddable developer SDK or office viewer library.",
+      },
+      {
+        question: "Can I edit cells or calculate Excel formulas?",
+        answer: "No for .xlsx files. EleViewer reads saved cell values and text data without Microsoft Excel; it does not edit .xlsx cells, evaluate formulas, or render charts, pivot tables, or macros. For plain .csv files, EleViewer includes table and raw text views with basic editing.",
+      },
+      {
+        question: "Do I need to upload my spreadsheet or install Microsoft Office?",
+        answer: "No. Your spreadsheet stays on your PC, and EleViewer runs as a single portable .exe without Microsoft Office, an account, or administrator rights. Note that antivirus software, group policies, and school or workplace execution restrictions still apply.",
+      },
+    ],
+    related: [
+      ["Office viewers documentation", "/docs/office-viewers"],
+      ["Open DOCX without Word", "/guides/open-docx-without-word"],
+      ["Open PPTX without PowerPoint", "/guides/open-pptx-without-powerpoint"],
+      ["All-in-one Office viewer guide", "/guides/open-pdf-docx-xlsx-without-office"],
+      ["Microsoft Office Viewer alternative", "/alternatives/microsoft-office-viewer"],
+      ["FreeFileViewer alternative", "/alternatives/freefileviewer"],
+      ["Download EleViewer", "/download"],
+    ],
     showInlineDownload: true,
+    inlineDownloadLocation: "guide_xlsx",
   },
   "open-pptx-without-powerpoint": {
-    title: "How to Open PPTX Files Without Microsoft PowerPoint",
-    description: "Open PPTX files without PowerPoint on Windows 10 or 11 with a free portable viewer. Read slide text; animations and exact layouts are not supported.",
-    question: "Can you view a PPTX presentation without PowerPoint?",
-    answer: "Yes. EleViewer opens PPTX files on Windows without PowerPoint and extracts slide text for reading. It is a viewer, not a presentation editor, and does not recreate full slide layouts.",
-    steps: [
-      "Download EleViewer.", 
-      "Double-click the .exe to open the app.", 
-      "Press Ctrl+O and select your .pptx file.", 
-      "Scroll through the presentation content alongside your other course materials."
+    title: "How to Open PPTX Files Without PowerPoint (Free Windows App)",
+    description: "Open PPTX files without PowerPoint on Windows 10/11. Free offline desktop viewer—no upload, no coding library. Reads slide text; no animations or slide edits.",
+    question: "How can I open a PPTX file without Microsoft PowerPoint?",
+    answer: "Use EleViewer, a free, open-source offline desktop app for Windows 10 and 11. It opens .pptx presentations locally without PowerPoint, an account, or cloud uploads, extracting slide text, headings, nested bullet levels, and grouped-shape content for reading and study. EleViewer is a desktop viewer—not an online converter, not a presentation editor, and not a developer library.",
+    keyFacts: [
+      ["App type", "Free offline Windows 10/11 app (not a web tool or library)"],
+      ["PPTX support", "Read-only text, headings, bullet levels & grouped shapes"],
+      ["Recent upgrades", "v1.3.4 rendering fixes & v1.3.7 background loading"],
+      ["Install & privacy", "Portable ~135 MB .exe, no admin rights, zero uploads"],
     ],
-    limitations: "EleViewer focuses on extracting text and structure for study purposes. It does not render animations, transitions, embedded media, or exact slide layouts.",
-    related: [["Open DOCX without Word", "/guides/open-docx-without-word"], ["All-in-one Office Viewer", "/guides/open-pdf-docx-xlsx-without-office"], ["Download EleViewer", "/download"]],
+    steps: [
+      "Download the portable EleViewer .exe for Windows 10 or 11 (about 135 MB; no installer or admin rights required).",
+      "Double-click the .exe to open EleViewer directly from your folder or USB drive.",
+      "Press Ctrl+O or drag your .pptx file into the window. Larger decks load asynchronously in the background (v1.3.7) so the workspace stays usable.",
+      "Scroll through extracted slide titles, headings, nested bullets, and grouped-shape content alongside your PDFs or notes.",
+    ],
+    notice: {
+      label: "Viewer vs. presentation app",
+      message: "EleViewer extracts readable slide content for study rather than recreating PowerPoint's full slide canvas. Since v1.3.4 it respects bullet indentation levels, promotes large text (32pt+ as h2, 24pt+ as h3), detects title placeholders, recurses into grouped shapes, preserves fallback image order, and shows placeholders for legacy WMF/EMF images instead of dropping them silently.",
+    },
+    formatMatrix: [
+      ["Slide text & titles", "Structured reading view (v1.3.4+)", "Title placeholders (idx == 0) & headings (24pt/32pt+)", "Does not preserve exact PowerPoint slide positioning or themes"],
+      ["Bullets & grouped shapes", "Supported (v1.3.4+)", "Respects paragraph bullet levels; recurses into groups", "Complex diagrams and SmartArt styling are simplified"],
+      ["Images & WMF/EMF", "Standard images + placeholders", "Image order preserved in fallback view", "Legacy WMF/EMF images display a placeholder instead of native rendering"],
+      ["Animations & media", "Not supported", "N/A", "No transitions, animations, embedded audio/video, or slide editing"],
+    ],
+    limitations: "EleViewer is a read-only study viewer, not a PowerPoint replacement or presentation editor. It does not support editing slides, animations, transitions, embedded audio or video, or exact slide layouts. Legacy WMF and EMF images display a placeholder rather than native rendering.",
+    faqs: [
+      {
+        question: "What PPTX improvements were added in v1.3.4 and v1.3.7?",
+        answer: "In v1.3.4, EleViewer added bullet indentation hierarchy, large-text heading conversion (32pt+ as h2, 24pt+ as h3), official title placeholder detection (idx == 0), recursive grouped-shape extraction, preserved image order in the fallback view, and graceful placeholders for legacy WMF/EMF images. In v1.3.7, PPTX files gained asynchronous background loading so the workspace stays responsive while larger presentations open.",
+      },
+      {
+        question: "Does EleViewer recreate exact PowerPoint layouts or animations?",
+        answer: "No. EleViewer focuses on extracting readable slide text and structure for study. It does not play animations or transitions, play embedded media, edit slides, or recreate exact PowerPoint slide layouts.",
+      },
+      {
+        question: "Is EleViewer an online PPTX viewer or a developer library?",
+        answer: "No. EleViewer is a free, open-source (GPLv3) offline desktop application for Windows 10 and 11. Files stay local with no uploads, and it is not a web-based converter or coding library.",
+      },
+      {
+        question: "Can I open PPTX files without admin rights on a shared Windows PC?",
+        answer: "EleViewer runs from a single portable .exe with no installer or administrator rights required, though antivirus software, group policies, and institutional execution controls still apply.",
+      },
+    ],
+    related: [
+      ["Office viewers documentation", "/docs/office-viewers"],
+      ["Open XLSX without Excel", "/guides/open-xlsx-without-excel"],
+      ["Open DOCX without Word", "/guides/open-docx-without-word"],
+      ["Portable document viewer", "/guides/portable-document-viewer"],
+      ["All-in-one Office viewer guide", "/guides/open-pdf-docx-xlsx-without-office"],
+      ["Microsoft Office Viewer alternative", "/alternatives/microsoft-office-viewer"],
+      ["Download EleViewer", "/download"],
+    ],
+    showInlineDownload: true,
+    inlineDownloadLocation: "guide_pptx",
   },
   "pdf-text-to-speech-windows": {
     title: "Free PDF Text-to-Speech Reader for Windows",
@@ -111,7 +215,15 @@ const guides: Record<string, Guide> = {
       ["XLSX", "Data table rendering", "Full text", "No formula evaluation or charts"],
       ["PPTX", "Text extraction", "Full text", "No animations or slide layouts"],
     ],
-    related: [["Open DOCX without Word", "/guides/open-docx-without-word"], ["Open XLSX without Excel", "/guides/open-xlsx-without-excel"], ["Free Office viewer alternative", "/alternatives/microsoft-office-viewer"]],
+    related: [
+      ["Open DOCX without Word", "/guides/open-docx-without-word"],
+      ["Open XLSX without Excel", "/guides/open-xlsx-without-excel"],
+      ["Portable document viewer", "/guides/portable-document-viewer"],
+      ["PDF text-to-speech guide", "/guides/pdf-text-to-speech-windows"],
+      ["Free Office viewer alternative", "/alternatives/microsoft-office-viewer"],
+      ["Adobe Reader alternative", "/alternatives/adobe-reader"],
+      ["FreeFileViewer alternative", "/alternatives/freefileviewer"],
+    ],
   }
 }
 
@@ -125,7 +237,24 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const { slug } = await params
   const guide = guides[slug as GuideSlug]
   if (!guide) return {}
-  return { title: guide.title, description: guide.description, alternates: { canonical: `/guides/${slug}` } }
+  const url = `https://eleviewer.vercel.app/guides/${slug}`
+  return {
+    title: guide.title,
+    description: guide.description,
+    alternates: { canonical: url },
+    openGraph: {
+      title: guide.title,
+      description: guide.description,
+      url,
+      images: [{ url: "/opengraph-image", width: 1200, height: 630 }],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: guide.title,
+      description: guide.description,
+      images: ["/opengraph-image"],
+    },
+  }
 }
 
 export default async function GuidePage({ params }: { params: Promise<{ slug: string }> }) {
@@ -133,24 +262,45 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
   const guide = guides[slug as GuideSlug]
   if (!guide) notFound()
 
-  const jsonLd = { 
-    ...createArticleJsonLd({
-      headline: guide.title,
-      description: guide.description,
-      url: `https://eleviewer.vercel.app/guides/${slug}`,
-    }),
+  const articleJsonLd = createArticleJsonLd({
+    headline: guide.title,
+    description: guide.description,
+    url: `https://eleviewer.vercel.app/guides/${slug}`,
+  })
+
+  const howToJsonLd = {
+    "@context": "https://schema.org",
     "@type": "HowTo",
-    name: guide.title, 
-    description: guide.description, 
-    step: guide.steps.map((text) => ({ "@type": "HowToStep", text })), 
+    name: guide.title,
+    description: guide.description,
+    step: guide.steps.map((text) => ({ "@type": "HowToStep", text })),
   }
+
+  const faqJsonLd = guide.faqs?.length
+    ? {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        mainEntity: guide.faqs.map((faq) => ({
+          "@type": "Question",
+          name: faq.question,
+          acceptedAnswer: {
+            "@type": "Answer",
+            text: faq.answer,
+          },
+        })),
+      }
+    : null
 
   return (
     <div className="flex min-h-screen flex-col bg-background text-foreground">
       <SiteHeader />
       <main id="main-content" className="flex-1">
         <article className="mx-auto max-w-4xl px-5 py-16 sm:py-24">
-          <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+          <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(articleJsonLd) }} />
+          <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(howToJsonLd) }} />
+          {faqJsonLd && (
+            <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }} />
+          )}
           <BreadcrumbJsonLd items={[{ name: "EleViewer", url: "https://eleviewer.vercel.app/" }, { name: "Guides", url: "https://eleviewer.vercel.app/guides" }, { name: guide.title, url: `https://eleviewer.vercel.app/guides/${slug}` }]} />
           
           <p className="inline-flex items-center rounded-full border border-border bg-panel px-3 py-1 font-mono text-xs font-medium uppercase tracking-wider text-muted-foreground">
@@ -166,17 +316,36 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
           <div className="mt-10 rounded-xl border border-border bg-panel/50 p-6">
             <h2 className="text-xl font-semibold">{guide.question}</h2>
             <p className="mt-3 leading-7 text-muted-foreground">{guide.answer}</p>
+            {guide.keyFacts && (
+              <dl className="mt-5 grid gap-3 sm:grid-cols-2">
+                {guide.keyFacts.map(([label, value]) => (
+                  <div key={label} className="rounded-lg border border-border bg-background p-3">
+                    <dt className="font-mono text-xs uppercase tracking-wider text-muted-foreground">
+                      {label}
+                    </dt>
+                    <dd className="mt-1 text-sm font-medium text-foreground">{value}</dd>
+                  </div>
+                ))}
+              </dl>
+            )}
             {guide.showInlineDownload && (
               <TrackedDownloadLink
                 href={DOWNLOAD_URL}
                 eventName="download_clicked"
-                location="guide_xlsx"
+                location={guide.inlineDownloadLocation ?? "guide_xlsx"}
                 className="mt-5 inline-flex h-11 items-center justify-center rounded-lg bg-primary px-6 text-sm font-medium text-primary-foreground transition-opacity hover:opacity-90"
               >
                 Download EleViewer for Windows
               </TrackedDownloadLink>
             )}
           </div>
+
+          {guide.notice && (
+            <div className="mt-6 rounded-lg border border-border bg-panel/50 p-4 text-left font-mono text-xs leading-relaxed text-muted-foreground">
+              <span className="font-semibold text-foreground">{guide.notice.label}:</span>{" "}
+              {guide.notice.message}
+            </div>
+          )}
           
           <section className="mt-12">
             <h2 className="text-2xl font-semibold">How to do it</h2>
@@ -227,6 +396,20 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
             </section>
           )}
 
+          {guide.faqs && (
+            <section className="mt-12">
+              <h2 className="text-2xl font-semibold">Frequently asked questions</h2>
+              <dl className="mt-5 space-y-4">
+                {guide.faqs.map((faq) => (
+                  <div key={faq.question} className="rounded-lg border border-border p-5">
+                    <dt className="text-base font-semibold text-foreground">{faq.question}</dt>
+                    <dd className="mt-2 text-sm leading-6 text-muted-foreground">{faq.answer}</dd>
+                  </div>
+                ))}
+              </dl>
+            </section>
+          )}
+
           <EditorialProof />
 
           <section className="mt-12 rounded-xl border border-border p-6">
@@ -243,9 +426,9 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
             <h2 className="text-sm font-semibold uppercase tracking-wider text-muted-foreground">Keep exploring</h2>
             <div className="mt-4 flex flex-wrap gap-x-6 gap-y-3">
               {guide.related.map(([label, href]) => (
-                <a key={href} href={href} className="text-sm underline underline-offset-4 hover:text-accent">
+                <Link key={href} href={href} className="text-sm underline underline-offset-4 hover:text-accent">
                   {label}
-                </a>
+                </Link>
               ))}
             </div>
           </nav>

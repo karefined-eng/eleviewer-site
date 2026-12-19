@@ -4,12 +4,12 @@ export const guides = {
     description: "Open DOCX files on Windows 10 or 11 without Microsoft Word, an Office subscription, installation, or admin rights.",
   },
   "open-xlsx-without-excel": {
-    title: "How to Open XLSX Files Without Microsoft Excel",
-    description: "Open XLSX files without Excel on Windows 10 or 11. Free portable spreadsheet viewer for local reading, not formulas or editing.",
+    title: "How to Open XLSX & Excel Files Without Excel (Free Windows App)",
+    description: "Open XLSX files without Excel on Windows 10/11 with a free offline app. No upload or install. Desktop viewer (not a web tool or library); .xlsx only, not .xls.",
   },
   "open-pptx-without-powerpoint": {
-    title: "How to Open PPTX Files Without Microsoft PowerPoint",
-    description: "Open PPTX presentations without PowerPoint on Windows. Free portable viewer for slide text; animations and exact layouts are not supported.",
+    title: "How to Open PPTX Files Without PowerPoint (Free Windows App)",
+    description: "Open PPTX files without PowerPoint on Windows 10/11. Free offline desktop viewer—no upload, no coding library. Reads slide text; no animations or slide edits.",
   },
   "pdf-text-to-speech-windows": {
     title: "Free PDF Text-to-Speech Reader for Windows",

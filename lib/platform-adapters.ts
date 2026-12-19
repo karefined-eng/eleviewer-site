@@ -1,12 +1,13 @@
 import { submissionKit } from "./submission-kit"
+import { PORTABLE_RELEASE_SHA256 } from "./links"
 
 function escapeHtml(str: string): string {
   return str
-    .replace(/&/g, "&")
-    .replace(/</g, "<")
-    .replace(/>/g, ">")
-    .replace(/"/g, "\"")
-    .replace(/'/g, "'")
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&apos;")
 }
 
 function toMarkdownBullets(items: string[]): string {
@@ -116,7 +117,7 @@ export function toSourceForge() {
       download_url: p.download,
       license: "GNU General Public License v3 (GPLv3)",
       operating_system: "Windows 10, Windows 11",
-      programming_language: "TypeScript/React (frontend), Rust/Tauri (desktop)",
+      programming_language: "Python (Qt6 / PySide / QtWebEngine, compiled with Nuitka)",
       categories: ["Document Viewers", "Education", "Office/Business"],
       tags: p.tags.join(", "),
       version: p.version,
@@ -154,7 +155,7 @@ export function toMajorGeeks() {
   const p = submissionKit.product
   return {
     platform: "MajorGeeks",
-    url: "https://www.mgeek.com/files/details/eleviewer/",
+    url: "https://www.majorgeeks.com/files/details/eleviewer.html",
     fields: {
       title: `${p.name} v${p.version}`,
       description: p.description.medium,
@@ -229,9 +230,6 @@ export function toChocolatey() {
     <licenseUrl>https://github.com/karefined-eng/eleviewer/blob/main/LICENSE</licenseUrl>
     <iconUrl>${p.website}/icon.png</iconUrl>
     <tags>${p.tags.join(" ")}</tags>
-    <packageTypes>
-      <packageType name="Portable" />
-    </packageTypes>
   </metadata>
   <files>
     <file src="tools\\EleViewer_Setup_v${p.version}.exe" target="tools" />
@@ -253,7 +251,7 @@ export function toScoop() {
       architecture: {
         "64bit": {
           url: `${p.github}/releases/download/v${p.version}/EleViewer-Portable.zip`,
-          hash: "7C0A76510208D164A3D3563A4A11146CC3727D00E2131FD4C69BAEE324F1D789"
+          hash: PORTABLE_RELEASE_SHA256
         }
       },
       bin: "EleViewer.exe",
@@ -266,7 +264,7 @@ export function toScoop() {
       autoupdate: {
         architecture: {
           "64bit": {
-            url: `${p.github}/releases/download/v${p.version}/EleViewer-Portable.zip`
+            url: `${p.github}/releases/download/v$version/EleViewer-Portable.zip`
           }
         }
       }
@@ -278,7 +276,7 @@ export function toWinget() {
   const p = submissionKit.product
   return {
     platform: "WinGet (Microsoft Store / Winget)",
-    url: "https://github.com/microsoft/winget-pkgs/tree/master/manifests/k/karefined-eng/eleviewer",
+    url: "https://github.com/microsoft/winget-pkgs/tree/master/manifests/k/karefined-eng/EleViewer",
     manifest: {
       PackageIdentifier: "karefined-eng.EleViewer",
       PackageVersion: p.version,

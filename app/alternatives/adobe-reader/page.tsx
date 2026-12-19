@@ -1,28 +1,42 @@
 import type { Metadata } from "next"
 import { SiteHeader } from "@/components/site-header"
 import { SiteFooter } from "@/components/site-footer"
-import { DOWNLOAD_URL } from "@/lib/links"
+import { DOWNLOAD_URL, PORTABLE_DOWNLOAD_URL } from "@/lib/links"
 import { BreadcrumbJsonLd } from "@/components/breadcrumb-json-ld"
 import { RelatedAlternatives } from "@/components/related-alternatives"
 import { EditorialProof } from "@/components/editorial-proof"
 import { createArticleJsonLd } from "@/lib/editorial"
 
+const pageTitle = "Adobe Reader Alternative for Windows | EleViewer"
 const pageDescription =
-  "A lightweight, portable alternative to Adobe Reader that opens PDFs alongside DOCX, XLSX, and PPTX files. No installer required."
+  "A free, portable Windows alternative to Adobe Reader that opens PDFs alongside DOCX, XLSX, and PPTX files offline with zero desktop telemetry."
+const pageUrl = "https://eleviewer.vercel.app/alternatives/adobe-reader"
 
 export const metadata: Metadata = {
-  title: "Adobe Reader Alternative for Windows", 
+  title: pageTitle,
   description: pageDescription,
-  alternates: { canonical: "https://eleviewer.vercel.app/alternatives/adobe-reader" } 
+  alternates: { canonical: pageUrl },
+  openGraph: {
+    title: pageTitle,
+    description: pageDescription,
+    url: pageUrl,
+    images: [{ url: "/opengraph-image", width: 1200, height: 630 }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: pageTitle,
+    description: pageDescription,
+    images: ["/opengraph-image"],
+  },
 }
 
 const rows = [
   ["PDF Support", "Yes", "Yes"], 
-  ["DOCX, XLSX, PPTX Support", "Yes", "Requires paid subscription / cloud conversion"], 
-  ["Text-to-Speech (Read Aloud)", "Yes (Native Windows voices)", "Yes"], 
-  ["Portable (.exe)", "Yes (No install required)", "No (Large installer required)"], 
-  ["Offline Operation", "100% Local", "Cloud features deeply integrated"], 
-  ["Telemetry", "Zero telemetry", "Usage data collected by default"]
+  ["DOCX, XLSX, PPTX Support", "Yes (read-only view)", "Requires paid subscription / cloud conversion"], 
+  ["Text-to-Speech (Read Aloud)", "Yes (Native Windows voices, PDF)", "Yes"], 
+  ["Portable option", "Yes (portable ZIP + per-user installer)", "No (Large installer required)"], 
+  ["Offline Operation", "Local processing after download", "Cloud features deeply integrated"], 
+  ["Usage Telemetry", "None in the desktop app", "Usage data collected by default"]
 ]
 
 export default function AdobeReaderAlternative() { 
@@ -88,11 +102,16 @@ export default function AdobeReaderAlternative() {
           <section className="mt-12 rounded-xl border border-border bg-panel/50 p-6">
             <h2 className="text-xl font-semibold">Try the portable alternative</h2>
             <p className="mt-3 leading-7 text-muted-foreground">
-              Download the single executable. No installation, no admin rights, and no sign-ups required.
+              Choose the per-user Windows installer or extract the portable ZIP. No admin rights and no sign-ups required.
             </p>
-            <a href={DOWNLOAD_URL} className="mt-6 inline-flex h-11 items-center justify-center rounded-lg bg-primary px-6 text-sm font-medium text-primary-foreground transition-opacity hover:opacity-90">
-              Download EleViewer
-            </a>
+            <div className="mt-6 flex flex-wrap gap-3">
+              <a href={DOWNLOAD_URL} className="inline-flex h-11 items-center justify-center rounded-lg bg-primary px-6 text-sm font-medium text-primary-foreground transition-opacity hover:opacity-90">
+                Download for Windows
+              </a>
+              <a href={PORTABLE_DOWNLOAD_URL} className="inline-flex h-11 items-center justify-center rounded-lg border border-border bg-transparent px-6 text-sm font-medium text-foreground transition-colors hover:bg-panel">
+                Download portable ZIP
+              </a>
+            </div>
           </section>
 
           <hr className="my-16 border-border" />

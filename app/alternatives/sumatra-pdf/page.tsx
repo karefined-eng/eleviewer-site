@@ -2,15 +2,32 @@ import { Metadata } from "next"
 import { BreadcrumbJsonLd } from "@/components/breadcrumb-json-ld"
 import { SiteHeader } from "@/components/site-header"
 import { SiteFooter } from "@/components/site-footer"
-import { DOWNLOAD_URL } from "@/lib/links"
+import { DOWNLOAD_URL, PORTABLE_DOWNLOAD_URL } from "@/lib/links"
 import { RelatedAlternatives } from "@/components/related-alternatives"
 import { EditorialProof } from "@/components/editorial-proof"
 import { createArticleJsonLd } from "@/lib/editorial"
 
+const pageTitle = "EleViewer vs Sumatra PDF — Free Document Viewer Alternative"
+const pageDescription =
+  "Comparing EleViewer and Sumatra PDF for Windows. See which portable PDF and document reader fits your study workflow."
+const pageUrl = "https://eleviewer.vercel.app/alternatives/sumatra-pdf"
+
 export const metadata: Metadata = {
-  title: "EleViewer vs Sumatra PDF — Free Document Viewer Alternative",
-  description: "Comparing EleViewer and Sumatra PDF for Windows. See which portable PDF and document reader is right for your study workflow.",
-  alternates: { canonical: "https://eleviewer.vercel.app/alternatives/sumatra-pdf" },
+  title: pageTitle,
+  description: pageDescription,
+  alternates: { canonical: pageUrl },
+  openGraph: {
+    title: pageTitle,
+    description: pageDescription,
+    url: pageUrl,
+    images: [{ url: "/opengraph-image", width: 1200, height: 630 }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: pageTitle,
+    description: pageDescription,
+    images: ["/opengraph-image"],
+  },
 }
 
 export default function SumatraAlternativePage() {
@@ -54,44 +71,44 @@ export default function SumatraAlternativePage() {
               </thead>
               <tbody className="divide-y divide-border bg-background">
                 <tr>
-                  <td className="px-4 py-3">Portable (.exe)</td>
-                  <td className="border-l border-border px-4 py-3">✅ Yes</td>
-                  <td className="border-l border-border px-4 py-3">✅ Yes</td>
+                  <td className="px-4 py-3">Portable option</td>
+                  <td className="border-l border-border px-4 py-3">Yes (portable ZIP + per-user installer)</td>
+                  <td className="border-l border-border px-4 py-3">Yes (portable .exe)</td>
                 </tr>
                 <tr>
                   <td className="px-4 py-3">PDF Support</td>
-                  <td className="border-l border-border px-4 py-3">✅ Yes</td>
-                  <td className="border-l border-border px-4 py-3">✅ Yes (Extremely fast)</td>
+                  <td className="border-l border-border px-4 py-3">Yes</td>
+                  <td className="border-l border-border px-4 py-3">Yes (very lightweight)</td>
                 </tr>
                 <tr>
                   <td className="px-4 py-3">DOCX, XLSX, PPTX Support</td>
-                  <td className="border-l border-border px-4 py-3">✅ Yes</td>
-                  <td className="border-l border-border px-4 py-3">❌ No</td>
+                  <td className="border-l border-border px-4 py-3">Yes (read-only view)</td>
+                  <td className="border-l border-border px-4 py-3">No</td>
                 </tr>
                 <tr>
                   <td className="px-4 py-3">Text-to-Speech (Read Aloud)</td>
-                  <td className="border-l border-border px-4 py-3">✅ Yes (Native Windows)</td>
-                  <td className="border-l border-border px-4 py-3">❌ No</td>
+                  <td className="border-l border-border px-4 py-3">Yes (Native Windows, PDF)</td>
+                  <td className="border-l border-border px-4 py-3">No</td>
                 </tr>
                 <tr>
                   <td className="px-4 py-3">Markdown Editor</td>
-                  <td className="border-l border-border px-4 py-3">✅ Yes</td>
-                  <td className="border-l border-border px-4 py-3">❌ No</td>
+                  <td className="border-l border-border px-4 py-3">Yes</td>
+                  <td className="border-l border-border px-4 py-3">No</td>
                 </tr>
                 <tr>
                   <td className="px-4 py-3">Built-in Web Browser</td>
-                  <td className="border-l border-border px-4 py-3">✅ Yes (Side panel)</td>
-                  <td className="border-l border-border px-4 py-3">❌ No</td>
+                  <td className="border-l border-border px-4 py-3">Yes (Side panel)</td>
+                  <td className="border-l border-border px-4 py-3">No</td>
                 </tr>
                 <tr>
                   <td className="px-4 py-3">File Vault Sidebar</td>
-                  <td className="border-l border-border px-4 py-3">✅ Yes</td>
-                  <td className="border-l border-border px-4 py-3">❌ No (Basic favorites only)</td>
+                  <td className="border-l border-border px-4 py-3">Yes</td>
+                  <td className="border-l border-border px-4 py-3">No (Basic favorites only)</td>
                 </tr>
                 <tr>
                   <td className="px-4 py-3">Session Restore</td>
-                  <td className="border-l border-border px-4 py-3">✅ Yes</td>
-                  <td className="border-l border-border px-4 py-3">✅ Yes</td>
+                  <td className="border-l border-border px-4 py-3">Yes</td>
+                  <td className="border-l border-border px-4 py-3">Yes</td>
                 </tr>
               </tbody>
             </table>
@@ -102,23 +119,28 @@ export default function SumatraAlternativePage() {
           <div className="mt-12">
             <h2 className="mb-4 text-2xl font-semibold text-foreground">When to choose Sumatra PDF</h2>
             <p className="mb-4 text-muted-foreground">
-              If you <strong>only</strong> need to read PDFs, EPUBs, or comic books (CBZ/CBR) and you want the absolute fastest, most minimal reader available, Sumatra PDF is the king. It has been battle-tested for years and renders massive PDFs instantly.
+              If you <strong>only</strong> need to read PDFs, EPUBs, or comic books (CBZ/CBR) in a minimal, lightweight reader, Sumatra PDF is a strong, well-established choice.
             </p>
 
             <h2 className="mb-4 text-2xl font-semibold text-foreground">When to choose EleViewer</h2>
             <p className="mb-4 text-muted-foreground">
-              If you are a student or professional who constantly deals with professors or clients sending <code>.docx</code>, <code>.pptx</code>, or <code>.xlsx</code> files, but you don't want to install the multi-gigabyte Microsoft Office suite, EleViewer is the perfect middle ground. It also includes <strong>Text-to-Speech</strong> so you can listen to your PDF readings hands-free, and a built-in web browser for looking up terms without leaving your notes.
+              If you are a student or researcher who regularly receives <code>.docx</code>, <code>.pptx</code>, or <code>.xlsx</code> files alongside PDFs and prefers not to install Microsoft Office, EleViewer puts those formats in one Windows workspace. It also includes <strong>PDF Text-to-Speech</strong> for hands-free reading and a built-in web panel for looking up references without leaving your notes.
             </p>
           </div>
 
           <section className="mt-12 rounded-xl border border-border bg-panel/50 p-6">
             <h2 className="text-xl font-semibold">Try EleViewer free</h2>
             <p className="mt-3 leading-7 text-muted-foreground">
-              Download the single portable executable. No installation, no admin rights, and no sign-ups required.
+              Choose the per-user Windows installer or extract the portable ZIP. No admin rights and no sign-ups required.
             </p>
-            <a href={DOWNLOAD_URL} className="mt-6 inline-flex h-11 items-center justify-center rounded-lg bg-primary px-6 text-sm font-medium text-primary-foreground transition-opacity hover:opacity-90">
-              Download EleViewer
-            </a>
+            <div className="mt-6 flex flex-wrap gap-3">
+              <a href={DOWNLOAD_URL} className="inline-flex h-11 items-center justify-center rounded-lg bg-primary px-6 text-sm font-medium text-primary-foreground transition-opacity hover:opacity-90">
+                Download for Windows
+              </a>
+              <a href={PORTABLE_DOWNLOAD_URL} className="inline-flex h-11 items-center justify-center rounded-lg border border-border bg-transparent px-6 text-sm font-medium text-foreground transition-colors hover:bg-panel">
+                Download portable ZIP
+              </a>
+            </div>
           </section>
 
           <hr className="my-16 border-border" />
