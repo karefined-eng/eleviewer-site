@@ -39,7 +39,7 @@ export function EditorialProof() {
       </div>
       <p className="mt-3">
         EleViewer is an app for Windows 10 and 11. It opens PDF, DOCX,
-        XLSX, PPTX, Markdown, CSV, HTML, and TXT files. The per-user installer is
+        XLSX, PPTX, Markdown, CSV, HTML, and TXT files. The Windows download is
         about 135 MB. These facts describe the desktop app; this website uses
         separate analytics.
       </p>

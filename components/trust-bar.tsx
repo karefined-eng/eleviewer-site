@@ -11,8 +11,8 @@ export function TrustBar() {
               <HardDrive className="h-5 w-5" />
             </div>
             <div>
-              <p className="font-mono text-xs font-bold text-foreground">Per-user Windows installer</p>
-              <p className="text-[11px] text-muted-foreground">No admin rights required</p>
+              <p className="font-mono text-xs font-bold text-foreground">Easy Windows setup</p>
+              <p className="text-[11px] text-muted-foreground">No admin password needed</p>
             </div>
           </div>
 

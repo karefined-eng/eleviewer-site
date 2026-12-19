@@ -14,7 +14,7 @@ export const metadata: Metadata = {
   metadataBase: new URL("https://eleviewer.vercel.app"),
   title: "EleViewer — Offline Windows Study Workspace",
   description:
-    "Free Windows study app for students: open PDF, DOCX, XLSX, PPTX, Markdown, CSV, HTML, and TXT without Microsoft Office. The per-user installer needs no admin rights.",
+    "Free Windows study app for students: open PDF, DOCX, XLSX, PPTX, Markdown, CSV, HTML, and TXT without Microsoft Office. Installs in seconds with no admin password needed.",
   applicationName: "EleViewer",
   authors: [{ name: "karefined-eng", url: "https://github.com/karefined-eng" }],
   creator: "karefined-eng",
@@ -86,7 +86,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "EleViewer — Offline Study Workspace for Windows",
     description:
-      "Open DOCX, XLSX, PDF, Markdown, CSV, HTML, and TXT in one Windows app with PDF text-to-speech, web browser, file vault, and session restore. The per-user installer needs no admin rights.",
+      "Open DOCX, XLSX, PDF, Markdown, CSV, HTML, and TXT in one Windows app with PDF text-to-speech, web browser, file vault, and session restore. Installs in seconds with no admin password needed.",
     url: "https://eleviewer.vercel.app",
     siteName: "EleViewer",
     locale: "en_US",
@@ -104,7 +104,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "EleViewer — Offline Study Workspace for Windows",
     description:
-      "Open DOCX, XLSX, PDF, Markdown, CSV, HTML, and TXT in one Windows app with PDF text-to-speech, web browser, file vault, and session restore. The per-user installer needs no admin rights.",
+      "Open DOCX, XLSX, PDF, Markdown, CSV, HTML, and TXT in one Windows app with PDF text-to-speech, web browser, file vault, and session restore. Installs in seconds with no admin password needed.",
     images: ["/opengraph-image"],
   },
 }

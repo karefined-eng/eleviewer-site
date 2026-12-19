@@ -1,7 +1,7 @@
 export function GET() {
   const body = `# EleViewer
 
-EleViewer is a free, portable Windows document viewer and study workspace.
+EleViewer is a free Windows document viewer and study workspace that installs in seconds without admin rights (with a portable ZIP also available).
 
 ## Product
 

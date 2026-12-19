@@ -28,7 +28,7 @@ const faqs = [
   {
     question: "Can EleViewer run on a school or university computer without admin rights?",
     answer:
-      "The per-user Windows installer does not need administrator rights. School or university security rules may still block installing or running downloaded apps.",
+      "No admin password is needed to install EleViewer. School or university security rules may still block installing or running downloaded apps.",
   },
   {
     question: "Can EleViewer read PDFs aloud?",
@@ -38,7 +38,7 @@ const faqs = [
   {
     question: "How can I view Word documents without Microsoft Word?",
     answer:
-      "Download the per-user Windows installer, then drag a DOCX file onto EleViewer or press Ctrl+O. It is also a free alternative to the discontinued Microsoft Word Viewer. No Office app or admin rights are needed.",
+      "Download EleViewer, then drag a DOCX file onto it or press Ctrl+O. It is also a free alternative to the discontinued Microsoft Word Viewer. No Office app or admin password is needed.",
   },
   {
     question: "How do I open an XLSX spreadsheet without Excel?",
@@ -63,7 +63,7 @@ const faqs = [
   {
     question: "Is a portable download available?",
     answer:
-      "Yes. The download page offers a portable ZIP as an alternative. The main Windows download is a per-user installer that does not need administrator permissions.",
+      "Yes. The download page offers a portable ZIP as an alternative. The main Windows download installs in seconds without needing an admin password.",
   },
   {
     question: "What is the keyboard shortcut to search inside a file in EleViewer?",
@@ -83,7 +83,7 @@ const faqs = [
   {
     question: "Is EleViewer a good alternative to Sumatra PDF?",
     answer:
-      "Both are free. EleViewer's main download is a per-user installer; a portable ZIP is also available. Sumatra focuses on PDFs and ebooks, while EleViewer also opens DOCX, XLSX, PPTX, CSV, HTML, and Markdown, with text-to-speech, a file vault, find and replace, and a built-in web browser.",
+      "Both are free. EleViewer installs in seconds without admin rights, and a portable ZIP is also available. Sumatra focuses on PDFs and ebooks, while EleViewer also opens DOCX, XLSX, PPTX, CSV, HTML, and Markdown, with text-to-speech, a file vault, find and replace, and a built-in web browser.",
   },
 ]
 

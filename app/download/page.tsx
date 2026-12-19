@@ -42,7 +42,7 @@ export default function DownloadPage() {
               Download EleViewer for Windows
             </h1>
             <p className="mt-3 text-pretty text-[15px] text-muted-foreground">
-              Download the per-user Windows installer, open it, and start with a course file. No admin rights are needed, and the download is about {LATEST_RELEASE_SIZE}.
+              Download EleViewer for Windows, open it, and start with a course file. No admin password needed, and the download is about {LATEST_RELEASE_SIZE}.
             </p>
 
             <div className="mt-8 flex flex-col items-center justify-center gap-4">

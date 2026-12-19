@@ -9,8 +9,8 @@ const principles = [
   },
   {
     icon: HardDrive,
-    title: "Per-user Windows installer",
-    body: "Install EleViewer for your Windows user without administrator rights. A separate portable ZIP is available on the download page.",
+    title: "No admin password needed",
+    body: "Installs cleanly on your own Windows account without admin rights. A portable ZIP is also available on the download page.",
   },
   {
     icon: ShieldOff,

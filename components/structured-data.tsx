@@ -14,7 +14,7 @@ export function StructuredData() {
     name: "karefined-eng",
     url: "https://eleviewer.vercel.app",
     logo: "https://eleviewer.vercel.app/icon.png",
-    description: "Karefined builds free, offline-first Windows software for students and researchers. EleViewer is its flagship product: a ~135MB per-user Windows installer that opens DOCX, XLSX, PPTX, PDF, Markdown, CSV, HTML, and TXT without Microsoft Office or administrator rights, with built-in PDF text-to-speech, vault sidebar, session restore, and zero telemetry.",
+    description: "Karefined builds free, offline-first Windows software for students and researchers. EleViewer is its flagship product: a ~135MB Windows app that installs without admin rights and opens DOCX, XLSX, PPTX, PDF, Markdown, CSV, HTML, and TXT without Microsoft Office, with built-in PDF text-to-speech, vault sidebar, session restore, and zero telemetry.",
     sameAs: [GITHUB_PROFILE_URL, GITHUB_URL],
     founder: {
       "@type": "Person",
@@ -48,7 +48,7 @@ export function StructuredData() {
       "priceCurrency": "USD",
     },
     "description":
-      "EleViewer is a free Windows study workspace. Open DOCX, XLSX, PPTX, PDF, Markdown, CSV, HTML, and TXT without Microsoft Office. The per-user Windows installer needs no administrator rights and includes PDF text-to-speech, a built-in web browser, find and replace, autosave, file vault, and session restore.",
+      "EleViewer is a free Windows study workspace. Open DOCX, XLSX, PPTX, PDF, Markdown, CSV, HTML, and TXT without Microsoft Office. It installs in seconds without admin rights and includes PDF text-to-speech, a built-in web browser, find and replace, autosave, file vault, and session restore.",
   }
 
   const websiteSchema = {
@@ -57,7 +57,7 @@ export function StructuredData() {
     "@id": "https://eleviewer.vercel.app/#website",
     "url": "https://eleviewer.vercel.app",
     "name": "EleViewer",
-    "description": "Free Windows document viewer and study workspace for students and researchers. The per-user installer needs no administrator rights.",
+    "description": "Free Windows document viewer and study workspace for students and researchers. Installs in seconds without admin rights.",
     "publisher": { "@id": "https://eleviewer.vercel.app/#organization" },
     "potentialAction": {
       "@type": "SearchAction",

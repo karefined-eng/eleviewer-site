@@ -64,7 +64,7 @@ export function MobileReminder() {
         )}
 
         <a
-          href="mailto:?subject=Download EleViewer on your Windows PC&body=You opened EleViewer on your phone. Download it later on your Windows computer:%0A%0Ahttps://eleviewer.vercel.app/download%0A%0AFree and open source. The per-user installer does not require administrator permissions."
+          href="mailto:?subject=Download EleViewer on your Windows PC&body=You opened EleViewer on your phone. Download it later on your Windows computer:%0A%0Ahttps://eleviewer.vercel.app/download%0A%0AFree and open source. Installs in seconds with no admin password needed."
           className={`flex h-11 w-full items-center justify-center gap-2 rounded-lg text-sm font-medium transition-colors ${!canShare
               ? 'bg-primary text-primary-foreground hover:opacity-90'
               : 'border border-border bg-transparent text-foreground hover:bg-panel'
