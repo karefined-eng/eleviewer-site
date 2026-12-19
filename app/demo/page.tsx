@@ -4,7 +4,7 @@ import { InteractiveDemo } from "~features/demo-browser/components/interactive-d
 
 export const metadata = {
   title: "Try EleViewer Live — Browser Demo",
-  description: "Test-drive EleViewer in your browser with sample PDF, Markdown, CSV, and document-viewer workflows before downloading the Windows app.",
+  description: "Test EleViewer with sample PDF, Markdown, CSV, and document workflows before downloading the free Windows app.",
   alternates: { canonical: "/demo" },
   openGraph: {
     url: "https://eleviewer.vercel.app/demo",

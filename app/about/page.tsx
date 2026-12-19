@@ -11,14 +11,26 @@ import { ArrowRight, ShieldCheck, Cpu, Code2, HeartHandshake, Mail, MessageSquar
 export const metadata: Metadata = {
   title: "About EleViewer — Mission, Creator, and Open-Source Story",
   description:
-    "Learn about EleViewer's origins, open-source principles, creator background, and commitment to free, offline study tools for students worldwide.",
+    "Learn about EleViewer's origin, open-source principles, creator, and commitment to free, offline study tools for students.",
   alternates: { canonical: "/about" },
+  openGraph: {
+    title: "About EleViewer",
+    description: "Mission, creator, open-source principles, and accessibility goals for EleViewer.",
+    url: "https://eleviewer.vercel.app/about",
+    images: [{ url: "/opengraph-image", width: 1200, height: 630 }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "About EleViewer",
+    description: "Mission, creator, open-source principles, and accessibility goals for EleViewer.",
+    images: ["/opengraph-image"],
+  },
 }
 
 export default function AboutPage() {
   const jsonLd = createArticleJsonLd({
-    headline: "About EleViewer — Mission, Creator, and Open-Source Story",
-    description: "Learn about EleViewer's origins, open-source principles, creator background, and commitment to free, offline study tools for students worldwide.",
+    headline: "Built to make document reading free, local, and accessible for students",
+    description: "EleViewer is an independent open-source document workspace for Windows. It was engineered to solve the problem of reading course slides, spreadsheets, and PDF documents without paid office software or administrator rights.",
     url: "https://eleviewer.vercel.app/about",
   })
 
@@ -111,7 +123,7 @@ export default function AboutPage() {
             </section>
 
             {/* Editorial & Verification Policy */}
-            <section className="space-y-4">
+            <section id="editorial-policy" className="space-y-4">
               <h2 className="text-xl font-semibold text-foreground">
                 Accuracy &amp; Editorial Standards
               </h2>

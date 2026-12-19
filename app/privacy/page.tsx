@@ -4,23 +4,42 @@ import { SiteFooter } from "@/components/site-footer"
 import { EditorialProof } from "@/components/editorial-proof"
 import { createArticleJsonLd } from "@/lib/editorial"
 import { GITHUB_URL, ISSUES_URL, LICENSE_URL } from "@/lib/links"
+import { BreadcrumbJsonLd } from "@/components/breadcrumb-json-ld"
 
 export const metadata: Metadata = {
   title: "Privacy Policy — EleViewer",
-  description: "EleViewer privacy policy: 100% local processing, zero telemetry, zero analytics.",
+  description: "Read how EleViewer handles local documents, optional feedback, website hosting logs, and open-source privacy protections.",
   alternates: { canonical: "/privacy" },
+  openGraph: {
+    title: "EleViewer Privacy Policy",
+    description: "EleViewer privacy policy for the desktop app and this website.",
+    url: "https://eleviewer.vercel.app/privacy",
+    images: [{ url: "/opengraph-image", width: 1200, height: 630 }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "EleViewer Privacy Policy",
+    description: "EleViewer privacy policy for the desktop app and this website.",
+    images: ["/opengraph-image"],
+  },
 }
 
 export default function PrivacyPage() {
   const jsonLd = createArticleJsonLd({
     headline: "EleViewer Privacy Policy",
-    description: "EleViewer privacy policy: 100% local processing, zero telemetry, zero analytics.",
+    description: "EleViewer collects no personal data. Its desktop application operates entirely locally on your Windows computer.",
     url: "https://eleviewer.vercel.app/privacy",
   })
 
   return (
     <div className="flex min-h-screen flex-col bg-background text-foreground">
       <SiteHeader />
+      <BreadcrumbJsonLd
+        items={[
+          { name: "EleViewer", url: "https://eleviewer.vercel.app/" },
+          { name: "Privacy Policy", url: "https://eleviewer.vercel.app/privacy" },
+        ]}
+      />
       <main id="main-content" className="flex-1">
         <article className="mx-auto max-w-3xl px-5 py-16 sm:py-24 prose prose-invert">
           <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />

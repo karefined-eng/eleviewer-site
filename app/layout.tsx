@@ -12,7 +12,7 @@ const geistMono = Geist_Mono({
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://eleviewer.vercel.app"),
-  title: "EleViewer — Portable Offline Study Workspace for Windows",
+  title: "EleViewer — Portable Windows Study Workspace",
   description:
     "Free portable Windows app for students: open PDF, DOCX, XLSX, PPTX, Markdown, CSV, HTML, and TXT without Microsoft Office.",
   applicationName: "EleViewer",

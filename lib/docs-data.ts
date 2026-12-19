@@ -335,7 +335,7 @@ export const DOCS_TOPICS: DocTopic[] = [
     category: "Shortcuts for later",
     categorySlug: "shortcuts",
     eyebrow: "Shortcuts to learn later",
-    description: "The ultimate cheat sheet for moving faster and studying better.",
+    description: "Use EleViewer keyboard shortcuts to find files, switch views, save work, open the vault, and move through documents faster while studying.",
     sections: [
       {
         id: "navigation-shortcuts",

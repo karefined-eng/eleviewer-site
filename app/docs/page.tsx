@@ -2,6 +2,7 @@ import Link from "next/link";
 import { DOCS_CATEGORIES } from "@/lib/docs-data";
 import { ArrowRight, BookOpen, Download, Terminal, Shield, Keyboard, FileText, Bookmark, Bug } from "lucide-react";
 import { DOWNLOAD_URL } from "@/lib/links";
+import { BreadcrumbJsonLd } from "@/components/breadcrumb-json-ld";
 
 export const metadata = {
   title: "How to Start Studying with EleViewer | EleViewer",
@@ -31,6 +32,12 @@ export default function DocsOverviewPage() {
 
   return (
     <div className="flex flex-col gap-10 max-w-4xl">
+      <BreadcrumbJsonLd
+        items={[
+          { name: "EleViewer", url: "https://eleviewer.vercel.app/" },
+          { name: "Documentation", url: "https://eleviewer.vercel.app/docs" },
+        ]}
+      />
       {/* Page Header */}
       <div className="flex flex-col items-start gap-4 border-b border-border pb-8">
         <span className="inline-flex items-center gap-2 rounded-full border border-border bg-panel px-3 py-1 font-mono text-xs font-medium text-muted-foreground uppercase tracking-wider">

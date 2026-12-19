@@ -21,6 +21,18 @@ export default function sitemap(): MetadataRoute.Sitemap {
       lastModified: EDITORIAL_UPDATED_AT,
     },
     {
+      url: `${baseUrl}/community`,
+      changeFrequency: "monthly",
+      priority: 0.6,
+      lastModified: EDITORIAL_UPDATED_AT,
+    },
+    {
+      url: `${baseUrl}/contact`,
+      changeFrequency: "monthly",
+      priority: 0.6,
+      lastModified: EDITORIAL_UPDATED_AT,
+    },
+    {
       url: `${baseUrl}/download`,
       changeFrequency: "weekly",
       priority: 0.9,
@@ -47,6 +59,24 @@ export default function sitemap(): MetadataRoute.Sitemap {
     })),
     {
       url: `${baseUrl}/demo`,
+      changeFrequency: "monthly",
+      priority: 0.8,
+      lastModified: EDITORIAL_UPDATED_AT,
+    },
+    {
+      url: `${baseUrl}/guides`,
+      changeFrequency: "monthly",
+      priority: 0.8,
+      lastModified: EDITORIAL_UPDATED_AT,
+    },
+    {
+      url: `${baseUrl}/use-cases`,
+      changeFrequency: "monthly",
+      priority: 0.8,
+      lastModified: EDITORIAL_UPDATED_AT,
+    },
+    {
+      url: `${baseUrl}/alternatives`,
       changeFrequency: "monthly",
       priority: 0.8,
       lastModified: EDITORIAL_UPDATED_AT,

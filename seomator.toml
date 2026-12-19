@@ -1,3 +1,6 @@
 [project]
 name = "eleviewer-site"
-domains = [ ]
+domains = [ "eleviewer.vercel.app" ]
+
+[crawler]
+exclude = [ "/llms.txt", "/feed", "/api/**", "/_next/**", "/manifest.webmanifest" ]

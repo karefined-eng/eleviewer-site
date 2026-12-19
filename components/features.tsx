@@ -112,7 +112,7 @@ export function Features() {
               href={`/docs/${f.docSlug}`}
               className="mt-2 flex items-center gap-1 font-mono text-[11px] text-muted-foreground hover:text-accent transition-colors relative z-10"
             >
-              See how it works <ArrowRight className="h-3 w-3" />
+              {`Learn about ${f.title}`} <ArrowRight className="h-3 w-3" />
             </Link>
           </div>
         ))}

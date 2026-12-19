@@ -1,6 +1,6 @@
 import { GITHUB_PROFILE_URL } from "@/lib/links"
 
-export const EDITORIAL_UPDATED_AT = "2026-10-08"
+export const EDITORIAL_UPDATED_AT = "2026-12-19"
 
 export const EDITORIAL_UPDATED_LABEL = new Date(
   `${EDITORIAL_UPDATED_AT}T00:00:00Z`,

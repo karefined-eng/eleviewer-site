@@ -51,6 +51,9 @@ export function SiteFooter() {
           <Link href="/community" className="transition-colors hover:text-foreground">
             Community
           </Link>
+          <Link href="/contact" className="transition-colors hover:text-foreground">
+            Contact
+          </Link>
           <Link href="/review" className="transition-colors hover:text-foreground">
             Feedback Hub
           </Link>

@@ -11,12 +11,24 @@ export const metadata: Metadata = {
   description:
     "EleViewer terms of use, GNU General Public License v3 terms, disclaimer of warranties, and permitted use guidelines.",
   alternates: { canonical: "/terms" },
+  openGraph: {
+    title: "EleViewer Terms of Use and License",
+    description: "Terms, GPLv3 license, warranty limitations, permitted uses, and source-code links.",
+    url: "https://eleviewer.vercel.app/terms",
+    images: [{ url: "/opengraph-image", width: 1200, height: 630 }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "EleViewer Terms of Use and License",
+    description: "Terms, GPLv3 license, warranty limitations, permitted uses, and source-code links.",
+    images: ["/opengraph-image"],
+  },
 }
 
 export default function TermsPage() {
   const jsonLd = createArticleJsonLd({
-    headline: "Terms of Use & License — EleViewer",
-    description: "EleViewer terms of use, GNU General Public License v3 terms, disclaimer of warranties, and permitted use guidelines.",
+    headline: "Terms of Use & Licensing",
+    description: "EleViewer is free, open-source software licensed under the GNU General Public License version 3.",
     url: "https://eleviewer.vercel.app/terms",
   })
 
